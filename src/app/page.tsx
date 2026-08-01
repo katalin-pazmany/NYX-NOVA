@@ -1,6 +1,7 @@
 import ParticleField from "@/components/ParticleField";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
+import ContactForm from "@/components/ContactForm";
 import { CAPABILITIES, PROCESS, WORK } from "@/lib/content";
 import Link from "next/link";
 
@@ -241,7 +242,7 @@ export default function Home() {
                   Whether it&apos;s a bold interface, a data pipeline, or the whole
                   thing end to end — let&apos;s talk about it.
                 </p>
-                <ContactSlot />
+                <ContactForm />
               </div>
             </Reveal>
           </div>
@@ -276,28 +277,6 @@ export default function Home() {
         </footer>
       </main>
     </>
-  );
-}
-
-// Placeholder swapped for the real <ContactForm /> in Task 6, once the
-// component exists — kept as a named slot here so this task's file is
-// syntactically complete and buildable on its own.
-function ContactSlot() {
-  return (
-    <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-      <a
-        href="mailto:pkati2915@gmail.com"
-        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue to-purple px-7 py-3.5 text-sm font-medium text-white shadow-[0_8px_40px_-8px_rgba(90,60,220,0.7)] hover:shadow-[0_10px_50px_-6px_rgba(120,80,255,0.85)] transition-all"
-      >
-        Start a conversation →
-      </a>
-      <a
-        href="mailto:pkati2915@gmail.com"
-        className="pill rounded-full px-6 py-3.5 text-sm font-medium text-white/75 hover:text-white transition-colors"
-      >
-        pkati2915@gmail.com
-      </a>
-    </div>
   );
 }
 
