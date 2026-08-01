@@ -52,6 +52,7 @@ export type WorkItem = {
   desc: string;         // card-length description
   tags: string[];
   href?: string;        // live site link; omitted for the "coming soon" card
+  repoHref?: string;    // GitHub repo link; omitted for the "coming soon" card
   brief: string;        // case study: the problem
   approach: string;     // case study: what was built, how
   outcome: string;      // case study: result / impact
@@ -65,12 +66,12 @@ export const PROCESS = [ /* moved as-is, STATS removed */ ];
 
 ### Work items
 
-| slug | name | kind | tags | href |
-|---|---|---|---|---|
-| `jeromos` | Jeromos Egyesület | Nonprofit · Full-stack | Next.js, TypeScript, Community | https://jeromos-one.vercel.app |
-| `blaya` | BLAYA Kutyapanzió | Local business · Site + booking | HTML/PHP, Booking, Client site | https://blaya.hu |
-| `retfenymozi` | RetfenyMozi | Local business · In progress | Next.js, Postgres, Stripe, CI/CD | https://reti-feny-cinema.vercel.app |
-| `coming-soon` | Coming soon | — | — | *(none, `comingSoon: true`)* |
+| slug | name | kind | tags | href | repoHref |
+|---|---|---|---|---|---|
+| `jeromos` | Jeromos Egyesület | Nonprofit · Full-stack | Next.js, TypeScript, Community | https://jeromos-one.vercel.app | https://github.com/katalin-pazmany/jeromos |
+| `blaya` | BLAYA Kutyapanzió | Local business · Site + booking | HTML/PHP, Booking, Client site | https://blaya.hu | https://github.com/katalin-pazmany/Blaya |
+| `retfenymozi` | RetfenyMozi | Local business · In progress | Next.js, Postgres, Stripe, CI/CD | https://reti-feny-cinema.vercel.app | https://github.com/katalin-pazmany/RetiFenyCinema |
+| `coming-soon` | Coming soon | — | — | *(none, `comingSoon: true`)* | *(none)* |
 
 Card copy:
 
@@ -94,12 +95,9 @@ needed unless Katalin wants to review wording per project.
 
 - `src/app/work/[slug]/page.tsx` — case study page. Layout: title + tags
   header → "The brief" → "What I built" → screenshot gallery (placeholder
-  block if no images supplied yet) → "Outcome" → link to the live site
-  (external). **Judgment call:** no GitHub repo links, since the Blaya repo
-  contains client legal PDFs and none of the three repos have descriptions
-  set for public browsing — flag if you'd rather link repos too.
-  `generateStaticParams` over `WORK` (excluding `comingSoon` entries) so
-  unknown slugs 404 naturally.
+  block if no images supplied yet) → "Outcome" → links to the live site and
+  the GitHub repo (both external). `generateStaticParams` over `WORK`
+  (excluding `comingSoon` entries) so unknown slugs 404 naturally.
 - Homepage Work cards (`src/app/page.tsx`) become `<a href={`/work/${slug}`}>`
   wrapping the existing card markup; the coming-soon card stays a non-link
   `<div>`.
@@ -157,6 +155,14 @@ build time).
   is present yet).
 - `prefers-reduced-motion` and existing `Reveal`/glass styling conventions
   are reused for new sections rather than introducing new patterns.
+
+## Delivery
+
+Implementation happens in a temporary local clone. Once complete and
+verified (lint/build pass, manual check per the Testing section), the work
+is pushed as a branch and opened as a PR against
+`katalin-pazmany/NYX-NOVA` — not pushed directly to `main` — so Katalin can
+review the diff before it merges.
 
 ## Known follow-ups (not this phase)
 
