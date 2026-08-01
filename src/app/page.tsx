@@ -1,65 +1,320 @@
-import Image from "next/image";
+import ParticleField from "@/components/ParticleField";
+import Nav from "@/components/Nav";
+import Reveal from "@/components/Reveal";
+
+const CAPABILITIES = [
+  {
+    tag: "01 — Interfaces",
+    title: "Web Design",
+    body: "Futuristic, motion-rich interfaces built for real products — from brand and layout to production React, with an obsession for detail and performance.",
+    points: ["Design systems", "Next.js · React", "3D & motion", "Figma / Framer"],
+    accent: "from-blue to-blue-glow",
+  },
+  {
+    tag: "02 — Intelligence",
+    title: "AI Engineering",
+    body: "LLM-powered products that actually ship — agents, RAG, and model integration wired cleanly into apps with the right guardrails.",
+    points: ["LLM apps", "Agents & RAG", "AI SDK", "Model integration"],
+    accent: "from-blue-glow to-purple",
+  },
+  {
+    tag: "03 — Insight",
+    title: "Data Science",
+    body: "Turning raw data into decisions — analysis, modeling, and visualization that surface the signal and make it clear.",
+    points: ["Analysis & ML", "Data viz", "Python · SQL", "Insights"],
+    accent: "from-purple to-purple-glow",
+  },
+  {
+    tag: "04 — Flow",
+    title: "Automation & Systems",
+    body: "The plumbing behind it all — pipelines, orchestration, and infrastructure that move data reliably and run without babysitting.",
+    points: ["Pipelines", "Orchestration", "APIs & webhooks", "Databases"],
+    accent: "from-purple-glow to-blue-glow",
+  },
+];
+
+const WORK = [
+  {
+    name: "Aurora Analytics",
+    kind: "Product design + pipeline",
+    desc: "Real-time dashboard fed by a streaming ingestion layer, from schema to shipped UI.",
+    tags: ["Next.js", "Postgres", "Streaming"],
+  },
+  {
+    name: "Helix Commerce",
+    kind: "Storefront + backend",
+    desc: "Headless storefront with an event-driven order pipeline and sub-100ms search.",
+    tags: ["React", "Search", "ELT"],
+  },
+  {
+    name: "Nebula CMS",
+    kind: "Platform",
+    desc: "Multi-tenant content platform with a modeled data layer and a designed authoring UX.",
+    tags: ["Multi-tenant", "SQL", "Design system"],
+  },
+  {
+    name: "Pulse Grid",
+    kind: "Data viz",
+    desc: "Energy-monitoring interface visualizing millions of rows without dropping a frame.",
+    tags: ["3D", "WebGL", "Caching"],
+  },
+];
+
+const PROCESS = [
+  { n: "01", t: "Discover", d: "Understand the goal, the data, and the people who'll use it." },
+  { n: "02", t: "Design", d: "Shape the interface and the schema together — form and foundation." },
+  { n: "03", t: "Build", d: "Ship production front-end and the pipelines that feed it." },
+  { n: "04", t: "Scale", d: "Instrument, optimize, and harden for the long run." },
+];
+
+const STATS = [
+  { k: "40+", v: "Projects shipped" },
+  { k: "6yrs", v: "Design + engineering" },
+  { k: "10M+", v: "Rows moved / day" },
+  { k: "∞", v: "Attention to detail" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <ParticleField />
+      <Nav />
+
+      <main id="top" className="relative z-10">
+        {/* ------------------------------ HERO ------------------------------ */}
+        <section className="relative min-h-[100svh] flex flex-col items-center justify-center px-5 text-center">
+          <Reveal
+            as="h1"
+            delay={80}
+            className="max-w-4xl text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.03] tracking-tight"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <span className="text-gradient">I design interfaces</span>
+            <br />
+            and build the systems behind them
+          </Reveal>
+
+          <Reveal
+            as="p"
+            delay={160}
+            className="mt-7 max-w-xl text-base sm:text-lg text-white/60 leading-relaxed"
           >
-            Documentation
-          </a>
-        </div>
+            I&apos;m a designer and builder working across web design, AI
+            engineering, data science, and automation — crafting the interfaces
+            and the intelligent systems that power them, end to end.
+          </Reveal>
+
+          <Reveal delay={240} className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#work"
+              className="group relative inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue to-purple px-6 py-3 text-sm font-medium text-white shadow-[0_8px_40px_-8px_rgba(90,60,220,0.7)] hover:shadow-[0_10px_50px_-6px_rgba(120,80,255,0.85)] transition-all"
+            >
+              View my work
+              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            </a>
+            <a
+              href="#capabilities"
+              className="pill inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white/80 hover:text-white hover:border-white/25 transition-colors"
+            >
+              What I do
+            </a>
+          </Reveal>
+
+        </section>
+
+        {/* ---------------------------- MARQUEE ----------------------------- */}
+        <section className="relative py-6 border-y border-line overflow-hidden">
+          <Marquee />
+        </section>
+
+        {/* -------------------------- CAPABILITIES -------------------------- */}
+        <section id="capabilities" className="relative px-5 py-28 sm:py-36">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="max-w-2xl">
+              <p className="text-sm font-mono text-purple-glow/80 mb-3">// what I do</p>
+              <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
+                One person, the <span className="text-gradient">whole stack</span>
+              </h2>
+              <p className="mt-4 text-white/55 text-lg">
+                Design and engineering aren&apos;t separate steps — I build both, so the
+                interface and the infrastructure move as one.
+              </p>
+            </Reveal>
+
+            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {CAPABILITIES.map((c, i) => (
+                <Reveal key={c.title} delay={i * 90}>
+                  <div className="glass group h-full rounded-2xl p-6 sm:p-7 hover:border-white/20 transition-colors">
+                    <div
+                      className={`mb-6 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${c.accent} shadow-[0_6px_24px_-6px_rgba(90,60,220,0.7)]`}
+                    >
+                      <span className="h-4 w-4 rounded-[5px] bg-white/90" />
+                    </div>
+                    <p className="text-xs font-mono text-white/40 mb-2">{c.tag}</p>
+                    <h3 className="text-xl font-semibold tracking-tight">{c.title}</h3>
+                    <p className="mt-3 text-sm text-white/55 leading-relaxed">{c.body}</p>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {c.points.map((p) => (
+                        <li
+                          key={p}
+                          className="rounded-full border border-line px-2.5 py-1 text-xs text-white/60"
+                        >
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------------ WORK ------------------------------ */}
+        <section id="work" className="relative px-5 py-28 sm:py-36">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="flex items-end justify-between gap-6 flex-wrap">
+              <div>
+                <p className="text-sm font-mono text-purple-glow/80 mb-3">// selected work</p>
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
+                  Things I&apos;ve <span className="text-gradient">built</span>
+                </h2>
+              </div>
+              <p className="text-white/45 text-sm max-w-xs">
+                A few recent projects spanning design, pipelines, and data.
+              </p>
+            </Reveal>
+
+            <div className="mt-14 grid gap-5 sm:grid-cols-2">
+              {WORK.map((w, i) => (
+                <Reveal key={w.name} delay={(i % 2) * 90}>
+                  <article className="glass group relative h-full overflow-hidden rounded-2xl p-6 sm:p-8 hover:border-white/20 transition-colors">
+                    <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br from-blue/30 to-purple/30 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                    <div className="relative">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-mono text-white/40">{w.kind}</span>
+                        <span className="text-white/30 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
+                          ↗
+                        </span>
+                      </div>
+                      <h3 className="mt-4 text-2xl font-semibold tracking-tight">{w.name}</h3>
+                      <p className="mt-2 text-sm text-white/55 leading-relaxed">{w.desc}</p>
+                      <div className="mt-6 flex flex-wrap gap-2">
+                        {w.tags.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-full border border-line px-2.5 py-1 text-xs text-white/55"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------------------- PROCESS ----------------------------- */}
+        <section id="process" className="relative px-5 py-28 sm:py-36">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="max-w-2xl">
+              <p className="text-sm font-mono text-purple-glow/80 mb-3">// how I work</p>
+              <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
+                From idea to <span className="text-gradient">running system</span>
+              </h2>
+            </Reveal>
+
+            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {PROCESS.map((s, i) => (
+                <Reveal key={s.n} delay={i * 80}>
+                  <div className="glass h-full rounded-2xl p-6">
+                    <div className="text-3xl font-semibold text-gradient">{s.n}</div>
+                    <h3 className="mt-4 text-lg font-semibold">{s.t}</h3>
+                    <p className="mt-2 text-sm text-white/55 leading-relaxed">{s.d}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal className="mt-16">
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {STATS.map((s) => (
+                  <div key={s.v} className="text-center">
+                    <div className="text-3xl sm:text-4xl font-semibold text-gradient">{s.k}</div>
+                    <div className="mt-1 text-xs sm:text-sm text-white/45">{s.v}</div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ---------------------------- CONTACT ----------------------------- */}
+        <section id="contact" className="relative px-5 py-28 sm:py-40">
+          <div className="mx-auto max-w-4xl">
+            <Reveal>
+              <div className="glass relative overflow-hidden rounded-3xl px-6 py-16 sm:px-14 sm:py-20 text-center">
+                <div className="absolute inset-0 -z-[1] bg-[radial-gradient(60%_80%_at_50%_0%,rgba(123,59,255,0.22),transparent_70%)]" />
+                <p className="text-sm font-mono text-purple-glow/80 mb-4">// let&apos;s build</p>
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight">
+                  Have something <span className="text-gradient">ambitious</span> in mind?
+                </h2>
+                <p className="mx-auto mt-5 max-w-lg text-white/55 text-lg">
+                  Whether it&apos;s a bold interface, a data pipeline, or the whole
+                  thing end to end — let&apos;s talk about it.
+                </p>
+                <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href="mailto:pkati2915@gmail.com"
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue to-purple px-7 py-3.5 text-sm font-medium text-white shadow-[0_8px_40px_-8px_rgba(90,60,220,0.7)] hover:shadow-[0_10px_50px_-6px_rgba(120,80,255,0.85)] transition-all"
+                  >
+                    Start a conversation →
+                  </a>
+                  <a
+                    href="mailto:pkati2915@gmail.com"
+                    className="pill rounded-full px-6 py-3.5 text-sm font-medium text-white/75 hover:text-white transition-colors"
+                  >
+                    pkati2915@gmail.com
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ----------------------------- FOOTER ----------------------------- */}
+        <footer className="relative border-t border-line px-5 py-10">
+          <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/40">
+            <span>© {new Date().getFullYear()} Nyx Nova. Designed & built end to end.</span>
+            <div className="flex items-center gap-5">
+              <a href="#work" className="hover:text-white/80 transition-colors">Work</a>
+              <a href="#capabilities" className="hover:text-white/80 transition-colors">Capabilities</a>
+              <a href="mailto:pkati2915@gmail.com" className="hover:text-white/80 transition-colors">Email</a>
+            </div>
+          </div>
+        </footer>
       </main>
+    </>
+  );
+}
+
+function Marquee() {
+  const items = [
+    "Next.js", "React", "TypeScript", "Three.js", "Postgres", "Python",
+    "ETL / ELT", "WebGL", "Tailwind", "Framer Motion", "SQL", "Streaming",
+    "Design Systems", "APIs",
+  ];
+  const row = [...items, ...items];
+  return (
+    <div className="marquee flex w-max gap-10 whitespace-nowrap text-sm tracking-wide text-white/30">
+      {row.map((t, i) => (
+        <span key={i} className="flex shrink-0 items-center gap-10">
+          {t}
+          <span className="text-purple-glow/40">◆</span>
+        </span>
+      ))}
     </div>
   );
 }

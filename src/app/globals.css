@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #04040a;
+  --foreground: #e7e9f5;
+
+  /* palette */
+  --void: #04040a;
+  --ink: #0a0a16;
+  --blue-deep: #0b1b4d;
+  --blue: #2f5bff;
+  --blue-glow: #4d7bff;
+  --purple-deep: #2a0b4d;
+  --purple: #7b3bff;
+  --purple-glow: #a56bff;
+  --line: rgba(120, 130, 220, 0.14);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-void: var(--void);
+  --color-ink: var(--ink);
+  --color-blue: var(--blue);
+  --color-blue-glow: var(--blue-glow);
+  --color-purple: var(--purple);
+  --color-purple-glow: var(--purple-glow);
+  --color-line: var(--line);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-expletus);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
 }
 
 body {
-  background: var(--background);
+  /* Transparent so the fixed WebGL canvas (z-0) is not painted over by the
+     body's own background. Opaque base comes from html + ::before behind it. */
+  background: transparent;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Ambient radial wash behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(43, 27, 105, 0.45), transparent 70%),
+    radial-gradient(60% 50% at 85% 90%, rgba(11, 27, 77, 0.5), transparent 70%),
+    radial-gradient(50% 45% at 10% 80%, rgba(60, 20, 100, 0.35), transparent 70%),
+    var(--void);
+  pointer-events: none;
+}
+
+/* Subtle grain / vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  pointer-events: none;
+}
+
+::selection {
+  background: rgba(123, 59, 255, 0.35);
+  color: #fff;
+}
+
+/* Thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--blue), var(--purple));
+  border-radius: 999px;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #cdd6ff 0%, #8ea2ff 40%, #b98bff 70%, #e9d5ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  /* Cards — more solid so their content stays readable */
+  background: linear-gradient(180deg, rgba(18, 20, 42, 0.86), rgba(9, 9, 20, 0.78));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+/* Nav bar — light, clearly see-through frosted glass */
+.glass-nav {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+}
+
+.pill {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.4; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }

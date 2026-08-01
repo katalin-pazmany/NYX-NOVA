@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="gWhite" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.97"/>
+      <stop offset="0.5" stop-color="#eaf0ff" stop-opacity="0.42"/>
+      <stop offset="0.85" stop-color="#eaf0ff" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#eaf0ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gBlue" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4d7bff" stop-opacity="0.92"/>
+      <stop offset="0.5" stop-color="#4d7bff" stop-opacity="0.5"/>
+      <stop offset="0.85" stop-color="#4d7bff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#4d7bff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gPurple" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8b3bff" stop-opacity="0.92"/>
+      <stop offset="0.5" stop-color="#8b3bff" stop-opacity="0.5"/>
+      <stop offset="0.85" stop-color="#8b3bff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#8b3bff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gMag" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b23bff" stop-opacity="0.82"/>
+      <stop offset="0.5" stop-color="#b23bff" stop-opacity="0.42"/>
+      <stop offset="0.85" stop-color="#b23bff" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#b23bff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#soft)">
+    <circle cx="50" cy="53" r="54" fill="url(#gPurple)" opacity="0.55"/>
+    <circle cx="40" cy="36" r="40" fill="url(#gBlue)" opacity="0.78"/>
+    <circle cx="67" cy="57" r="36" fill="url(#gMag)" opacity="0.62"/>
+    <circle cx="53" cy="69" r="35" fill="url(#gPurple)" opacity="0.6"/>
+    <circle cx="58" cy="38" r="19" fill="url(#gWhite)" opacity="0.45"/>
+    <circle cx="38" cy="66" r="24" fill="url(#gWhite)" opacity="0.92"/>
+  </g>
+  <circle cx="50" cy="50" r="24" fill="#05050c"/>
+</svg>
