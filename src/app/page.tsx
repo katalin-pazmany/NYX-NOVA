@@ -1,78 +1,8 @@
 import ParticleField from "@/components/ParticleField";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
-
-const CAPABILITIES = [
-  {
-    tag: "01 — Interfaces",
-    title: "Web Design",
-    body: "Futuristic, motion-rich interfaces built for real products — from brand and layout to production React, with an obsession for detail and performance.",
-    points: ["Design systems", "Next.js · React", "3D & motion", "Figma / Framer"],
-    accent: "from-blue to-blue-glow",
-  },
-  {
-    tag: "02 — Intelligence",
-    title: "AI Engineering",
-    body: "LLM-powered products that actually ship — agents, RAG, and model integration wired cleanly into apps with the right guardrails.",
-    points: ["LLM apps", "Agents & RAG", "AI SDK", "Model integration"],
-    accent: "from-blue-glow to-purple",
-  },
-  {
-    tag: "03 — Insight",
-    title: "Data Science",
-    body: "Turning raw data into decisions — analysis, modeling, and visualization that surface the signal and make it clear.",
-    points: ["Analysis & ML", "Data viz", "Python · SQL", "Insights"],
-    accent: "from-purple to-purple-glow",
-  },
-  {
-    tag: "04 — Flow",
-    title: "Automation & Systems",
-    body: "The plumbing behind it all — pipelines, orchestration, and infrastructure that move data reliably and run without babysitting.",
-    points: ["Pipelines", "Orchestration", "APIs & webhooks", "Databases"],
-    accent: "from-purple-glow to-blue-glow",
-  },
-];
-
-const WORK = [
-  {
-    name: "Aurora Analytics",
-    kind: "Product design + pipeline",
-    desc: "Real-time dashboard fed by a streaming ingestion layer, from schema to shipped UI.",
-    tags: ["Next.js", "Postgres", "Streaming"],
-  },
-  {
-    name: "Helix Commerce",
-    kind: "Storefront + backend",
-    desc: "Headless storefront with an event-driven order pipeline and sub-100ms search.",
-    tags: ["React", "Search", "ELT"],
-  },
-  {
-    name: "Nebula CMS",
-    kind: "Platform",
-    desc: "Multi-tenant content platform with a modeled data layer and a designed authoring UX.",
-    tags: ["Multi-tenant", "SQL", "Design system"],
-  },
-  {
-    name: "Pulse Grid",
-    kind: "Data viz",
-    desc: "Energy-monitoring interface visualizing millions of rows without dropping a frame.",
-    tags: ["3D", "WebGL", "Caching"],
-  },
-];
-
-const PROCESS = [
-  { n: "01", t: "Discover", d: "Understand the goal, the data, and the people who'll use it." },
-  { n: "02", t: "Design", d: "Shape the interface and the schema together — form and foundation." },
-  { n: "03", t: "Build", d: "Ship production front-end and the pipelines that feed it." },
-  { n: "04", t: "Scale", d: "Instrument, optimize, and harden for the long run." },
-];
-
-const STATS = [
-  { k: "40+", v: "Projects shipped" },
-  { k: "6yrs", v: "Design + engineering" },
-  { k: "10M+", v: "Rows moved / day" },
-  { k: "∞", v: "Attention to detail" },
-];
+import { CAPABILITIES, PROCESS, WORK } from "@/lib/content";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -121,6 +51,51 @@ export default function Home() {
 
         </section>
 
+        {/* ------------------------------ ABOUT ------------------------------ */}
+        <section id="about" className="relative px-5 py-28 sm:py-36">
+          <div className="mx-auto max-w-3xl">
+            <Reveal>
+              <p className="text-sm font-mono text-purple-glow/80 mb-3">{"// about"}</p>
+              <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
+                One person, <span className="text-gradient">start to finish</span>
+              </h2>
+              <p className="mt-6 text-white/60 text-lg leading-relaxed">
+                I&apos;m Katalin Pazmány. I bring a finance background to every
+                engagement, which means I start by understanding the business
+                case, not just the interface. I&apos;m complementing that with
+                a Data Science &amp; AI degree at the University of Liverpool,
+                giving me a technical grounding to match. I design and build
+                end to end — interface, backend, and the systems that connect
+                them — so there&apos;s no handoff gap between what&apos;s
+                designed and what ships. Precision is non-negotiable for me —
+                the kind of detail most people don&apos;t notice until
+                it&apos;s missing. Recent work includes an adoption platform
+                for a nonprofit dog rescue, a booking site for a family-run
+                boarding kennel, and a ticketing system for a local cinema
+                with live payments and a full CI/CD pipeline.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href="https://github.com/katalin-pazmany"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white/75 hover:text-white transition-colors"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/katalin-pazmany"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white/75 hover:text-white transition-colors"
+                >
+                  LinkedIn
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         {/* ---------------------------- MARQUEE ----------------------------- */}
         <section className="relative py-6 border-y border-line overflow-hidden">
           <Marquee />
@@ -130,7 +105,7 @@ export default function Home() {
         <section id="capabilities" className="relative px-5 py-28 sm:py-36">
           <div className="mx-auto max-w-6xl">
             <Reveal className="max-w-2xl">
-              <p className="text-sm font-mono text-purple-glow/80 mb-3">// what I do</p>
+              <p className="text-sm font-mono text-purple-glow/80 mb-3">{"// what I do"}</p>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
                 One person, the <span className="text-gradient">whole stack</span>
               </h2>
@@ -174,7 +149,7 @@ export default function Home() {
           <div className="mx-auto max-w-6xl">
             <Reveal className="flex items-end justify-between gap-6 flex-wrap">
               <div>
-                <p className="text-sm font-mono text-purple-glow/80 mb-3">// selected work</p>
+                <p className="text-sm font-mono text-purple-glow/80 mb-3">{"// selected work"}</p>
                 <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
                   Things I&apos;ve <span className="text-gradient">built</span>
                 </h2>
@@ -185,16 +160,18 @@ export default function Home() {
             </Reveal>
 
             <div className="mt-14 grid gap-5 sm:grid-cols-2">
-              {WORK.map((w, i) => (
-                <Reveal key={w.name} delay={(i % 2) * 90}>
+              {WORK.map((w, i) => {
+                const card = (
                   <article className="glass group relative h-full overflow-hidden rounded-2xl p-6 sm:p-8 hover:border-white/20 transition-colors">
                     <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br from-blue/30 to-purple/30 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                     <div className="relative">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-mono text-white/40">{w.kind}</span>
-                        <span className="text-white/30 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
-                          ↗
-                        </span>
+                        {!w.comingSoon && (
+                          <span className="text-white/30 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
+                            ↗
+                          </span>
+                        )}
                       </div>
                       <h3 className="mt-4 text-2xl font-semibold tracking-tight">{w.name}</h3>
                       <p className="mt-2 text-sm text-white/55 leading-relaxed">{w.desc}</p>
@@ -210,8 +187,18 @@ export default function Home() {
                       </div>
                     </div>
                   </article>
-                </Reveal>
-              ))}
+                );
+
+                return (
+                  <Reveal key={w.slug} delay={(i % 2) * 90}>
+                    {w.comingSoon ? (
+                      <div className="opacity-50">{card}</div>
+                    ) : (
+                      <Link href={`/work/${w.slug}`}>{card}</Link>
+                    )}
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -220,7 +207,7 @@ export default function Home() {
         <section id="process" className="relative px-5 py-28 sm:py-36">
           <div className="mx-auto max-w-6xl">
             <Reveal className="max-w-2xl">
-              <p className="text-sm font-mono text-purple-glow/80 mb-3">// how I work</p>
+              <p className="text-sm font-mono text-purple-glow/80 mb-3">{"// how I work"}</p>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
                 From idea to <span className="text-gradient">running system</span>
               </h2>
@@ -237,17 +224,6 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
-
-            <Reveal className="mt-16">
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {STATS.map((s) => (
-                  <div key={s.v} className="text-center">
-                    <div className="text-3xl sm:text-4xl font-semibold text-gradient">{s.k}</div>
-                    <div className="mt-1 text-xs sm:text-sm text-white/45">{s.v}</div>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
           </div>
         </section>
 
@@ -257,7 +233,7 @@ export default function Home() {
             <Reveal>
               <div className="glass relative overflow-hidden rounded-3xl px-6 py-16 sm:px-14 sm:py-20 text-center">
                 <div className="absolute inset-0 -z-[1] bg-[radial-gradient(60%_80%_at_50%_0%,rgba(123,59,255,0.22),transparent_70%)]" />
-                <p className="text-sm font-mono text-purple-glow/80 mb-4">// let&apos;s build</p>
+                <p className="text-sm font-mono text-purple-glow/80 mb-4">{"// let's build"}</p>
                 <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight">
                   Have something <span className="text-gradient">ambitious</span> in mind?
                 </h2>
@@ -265,20 +241,7 @@ export default function Home() {
                   Whether it&apos;s a bold interface, a data pipeline, or the whole
                   thing end to end — let&apos;s talk about it.
                 </p>
-                <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-                  <a
-                    href="mailto:pkati2915@gmail.com"
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue to-purple px-7 py-3.5 text-sm font-medium text-white shadow-[0_8px_40px_-8px_rgba(90,60,220,0.7)] hover:shadow-[0_10px_50px_-6px_rgba(120,80,255,0.85)] transition-all"
-                  >
-                    Start a conversation →
-                  </a>
-                  <a
-                    href="mailto:pkati2915@gmail.com"
-                    className="pill rounded-full px-6 py-3.5 text-sm font-medium text-white/75 hover:text-white transition-colors"
-                  >
-                    pkati2915@gmail.com
-                  </a>
-                </div>
+                <ContactSlot />
               </div>
             </Reveal>
           </div>
@@ -291,12 +254,50 @@ export default function Home() {
             <div className="flex items-center gap-5">
               <a href="#work" className="hover:text-white/80 transition-colors">Work</a>
               <a href="#capabilities" className="hover:text-white/80 transition-colors">Capabilities</a>
+              <a
+                href="https://github.com/katalin-pazmany"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-white/80 transition-colors"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/katalin-pazmany"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-white/80 transition-colors"
+              >
+                LinkedIn
+              </a>
               <a href="mailto:pkati2915@gmail.com" className="hover:text-white/80 transition-colors">Email</a>
             </div>
           </div>
         </footer>
       </main>
     </>
+  );
+}
+
+// Placeholder swapped for the real <ContactForm /> in Task 6, once the
+// component exists — kept as a named slot here so this task's file is
+// syntactically complete and buildable on its own.
+function ContactSlot() {
+  return (
+    <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="mailto:pkati2915@gmail.com"
+        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue to-purple px-7 py-3.5 text-sm font-medium text-white shadow-[0_8px_40px_-8px_rgba(90,60,220,0.7)] hover:shadow-[0_10px_50px_-6px_rgba(120,80,255,0.85)] transition-all"
+      >
+        Start a conversation →
+      </a>
+      <a
+        href="mailto:pkati2915@gmail.com"
+        className="pill rounded-full px-6 py-3.5 text-sm font-medium text-white/75 hover:text-white transition-colors"
+      >
+        pkati2915@gmail.com
+      </a>
+    </div>
   );
 }
 
