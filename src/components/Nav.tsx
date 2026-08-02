@@ -102,7 +102,7 @@ export default function Nav() {
               </svg>
             </span>
             <span className="font-display font-bold uppercase tracking-[0.22em] text-lg">
-              nyx<span className="text-purple-glow"> nova</span>
+              nyx nova
             </span>
           </Link>
 
