@@ -3,7 +3,7 @@ import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import ProcessSequence from "@/components/ProcessSequence";
-import { CAPABILITIES, WORK } from "@/lib/content";
+import { CAPABILITIES, WORK, TESTIMONIALS } from "@/lib/content";
 import { CAPABILITY_ICONS } from "@/components/CapabilityIcons";
 import Link from "next/link";
 
@@ -212,6 +212,41 @@ export default function Home() {
         </section>
 
         <ProcessSequence />
+
+        {/* -------------------------- TESTIMONIALS --------------------------- */}
+        <section id="testimonials" className="relative px-5 py-28 sm:py-36">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="max-w-2xl">
+              <p className="text-sm font-mono text-purple-glow/80 mb-3">{"// what people say"}</p>
+              <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
+                What people <span className="text-gradient">actually say</span>
+              </h2>
+            </Reveal>
+
+            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-fr">
+              {TESTIMONIALS.map((t, i) => (
+                <Reveal key={t.name} delay={i * 90} className="h-full">
+                  <figure className="glass flex h-full min-h-[300px] flex-col rounded-2xl p-7 sm:p-8">
+                    <blockquote className="flex-1 text-sm text-white/70 leading-relaxed">
+                      &ldquo;{t.quote}&rdquo;
+                    </blockquote>
+                    <figcaption className="mt-8 flex items-center gap-3">
+                      <span
+                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${t.accent} text-xs font-semibold text-white shadow-[0_6px_20px_-6px_rgba(90,60,220,0.7)]`}
+                      >
+                        {t.initials}
+                      </span>
+                      <span>
+                        <span className="block text-sm font-medium text-white">{t.name}</span>
+                        <span className="block text-xs text-white/45">{t.role}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* ---------------------------- CONTACT ----------------------------- */}
         <section id="contact" className="relative px-5 py-28 sm:py-40">

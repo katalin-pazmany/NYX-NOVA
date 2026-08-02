@@ -9,11 +9,12 @@ const LINKS = [
   { href: "/#capabilities", label: "Capabilities" },
   { href: "/#work", label: "Work" },
   { href: "/#process", label: "Process" },
+  { href: "/#testimonials", label: "Testimonials" },
   { href: "/#contact", label: "Contact" },
 ];
 
 // Sections tracked for the active-link indicator (top→bottom order).
-const SECTIONS = ["top", "about", "capabilities", "work", "process", "contact"];
+const SECTIONS = ["top", "about", "capabilities", "work", "process", "testimonials", "contact"];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);

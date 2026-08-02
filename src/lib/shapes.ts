@@ -116,54 +116,84 @@ export const galaxyOpen: ShapeFn = makeGalaxy({
   thickness: 0.14,
 });
 
-// PROCESS — 7-segment-display digits ("1"–"4"): each Process step forms its
-// matching digit as the user scrolls through that step. Pure vector math
-// (line segments, no canvas/DOM), consistent with every other shape here.
-//
-//     f┃   ┃b
-//      ┗ a ┛   (top)
-//     e┃ g ┃c
-//      ┗ d ┛   (bottom)
-const SEG: Record<string, [number, number, number, number]> = {
-  a: [0.15, 2.0, 0.85, 2.0],
-  b: [0.85, 2.0, 0.85, 1.05],
-  c: [0.85, 0.95, 0.85, 0.0],
-  d: [0.15, 0.0, 0.85, 0.0],
-  e: [0.15, 0.95, 0.15, 0.0],
-  f: [0.15, 2.0, 0.15, 1.05],
-  g: [0.15, 1.0, 0.85, 1.0],
-};
-const DIGIT_SEGMENTS: Record<"1" | "2" | "3" | "4", (keyof typeof SEG)[]> = {
-  "1": ["b", "c"],
-  "2": ["a", "b", "g", "e", "d"],
-  "3": ["a", "b", "g", "c", "d"],
-  "4": ["f", "g", "b", "c"],
-};
+// PROCESS — soft typographic digits ("1"–"4"): each Process step forms its
+// matching numeral as the user scrolls through that step. Sampled from a
+// real rendered glyph (not a blocky 7-segment display) for a rounder, more
+// legible shape, offset to one side so the cloud sits beside the step copy
+// rather than directly behind it, with generous jitter for a hazy glow
+// instead of a crisp line.
+const DIGIT_OFFSET_X = 3.9; // shifts the numeral off to the right of center
+const DIGIT_OFFSET_Y = -0.5; // nudges it down, clear of the heading above
+const DIGIT_THICK = 0.34; // positional jitter — higher = more scattered/diffuse
+
+function sampleDigitPoints(digit: "1" | "2" | "3" | "4"): Float32Array {
+  const W = 320;
+  const H = 420;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d")!;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#fff";
+  if (digit === "1") {
+    // A plain straight bar — most fonts' "1" has a flag/serif that reads as
+    // slanted once reduced to scattered points, so draw it explicitly instead.
+    const barW = 74;
+    const top = 36;
+    const bottom = H - 36;
+    ctx.fillRect(W / 2 - barW / 2, top, barW, bottom - top);
+  } else {
+    ctx.font = "700 340px system-ui, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(digit, W / 2, H / 2 + 12);
+  }
+  const img = ctx.getImageData(0, 0, W, H).data;
+
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (let y = 0; y < H; y += 2) {
+    for (let x = 0; x < W; x += 2) {
+      if (img[(y * W + x) * 4 + 3] > 80) {
+        xs.push(x);
+        ys.push(y);
+      }
+    }
+  }
+  const out = new Float32Array(xs.length * 2);
+  for (let i = 0; i < xs.length; i++) {
+    out[i * 2] = xs[i] - W / 2;
+    out[i * 2 + 1] = -(ys[i] - H / 2); // flip: canvas y-down -> world y-up
+  }
+  return out;
+}
+
+// Sampling requires a canvas, so these are built lazily on first use in the
+// browser rather than at module scope (which may run during SSR).
+const digitPointCache = new Map<string, Float32Array>();
+function getDigitPoints(digit: "1" | "2" | "3" | "4"): Float32Array {
+  let pts = digitPointCache.get(digit);
+  if (!pts) {
+    pts = sampleDigitPoints(digit);
+    digitPointCache.set(digit, pts);
+  }
+  return pts;
+}
 
 function digitShape(digit: "1" | "2" | "3" | "4", seed: number): ShapeFn {
   return (count) => {
     const out = new Float32Array(count * 3);
     const rand = rng(seed);
-    const segs = DIGIT_SEGMENTS[digit].map((k) => SEG[k]);
-    const lens = segs.map(([x0, y0, x1, y1]) => Math.hypot(x1 - x0, y1 - y0));
-    const total = lens.reduce((sum, l) => sum + l, 0);
-    const S = 1.6; // final scale: local box height 2 -> world height ~3.2
-    const THICK = 0.06; // jitter for glow thickness/volume
+    const pts = getDigitPoints(digit);
+    const nPts = pts.length / 2;
+    const S = 1.9 / 210; // normalizes glyph height (~210px half-height) to a ~3.8-tall numeral
     for (let i = 0; i < count; i++) {
-      // Pick a segment weighted by length, then a random point along it.
-      let u = rand() * total;
-      let si = 0;
-      while (si < segs.length - 1 && u > lens[si]) {
-        u -= lens[si];
-        si++;
-      }
-      const [x0, y0, x1, y1] = segs[si];
-      const t = lens[si] > 0 ? u / lens[si] : 0.5;
-      const lx = x0 + (x1 - x0) * t - 0.5; // center box horizontally
-      const ly = y0 + (y1 - y0) * t - 1.0; // center box vertically
-      out[i * 3] = lx * S + (rand() - 0.5) * THICK;
-      out[i * 3 + 1] = ly * S + (rand() - 0.5) * THICK;
-      out[i * 3 + 2] = (rand() - 0.5) * THICK * 2;
+      const pi = Math.floor(rand() * nPts);
+      const px = pts[pi * 2];
+      const py = pts[pi * 2 + 1];
+      out[i * 3] = px * S + DIGIT_OFFSET_X + (rand() - 0.5) * DIGIT_THICK;
+      out[i * 3 + 1] = py * S + DIGIT_OFFSET_Y + (rand() - 0.5) * DIGIT_THICK;
+      out[i * 3 + 2] = (rand() - 0.5) * DIGIT_THICK * 3;
     }
     return out;
   };
@@ -242,6 +272,15 @@ export const TILT: number[] = [0, 0, 1.15, 0, 0, 0, 0, 1.15];
 // Per-shape hot-core intensity (0..1): how strongly the dense center blooms
 // warm/white. Only the galaxies get a bright core; digits stay cool/legible.
 export const HOT: number[] = [0, 0.35, 1, 0, 0, 0, 0, 1];
+
+// Per-shape point-size multiplier. Digits render larger so their glow
+// sprites overlap more and read as a soft, hazy numeral rather than a sharp
+// pinpoint cluster.
+export const SIZE: number[] = [1, 1, 1, 1.8, 1.8, 1.8, 1.8, 1];
+
+// Per-shape brightness multiplier (0..1). Digits dim down from full particle
+// brightness so the numeral reads as a muted glow rather than blown-out white.
+export const BRIGHT: number[] = [1, 1, 1, 0.55, 0.55, 0.55, 0.55, 1];
 
 // Precompute every shape's positions for a given particle count.
 export function buildShapes(count: number): Float32Array[] {

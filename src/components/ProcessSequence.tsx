@@ -12,7 +12,7 @@ export default function ProcessSequence() {
   return (
     <section id="process" className="relative">
       {/* Tall scroll track: one viewport-height "beat" per step, driving both
-          the pinned panel below and the particle digit forming behind it
+          the pinned panel below and the particle digit forming beside it
           (see useSceneProgress / processScroll.ts). */}
       <div className="relative" style={{ height: `${PROCESS.length * 100}vh` }}>
         <div className="sticky top-0 flex min-h-screen flex-col items-center justify-center px-5 py-28">
@@ -32,8 +32,7 @@ export default function ProcessSequence() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.35, ease: "easeOut" }}
               >
-                <div className="text-7xl sm:text-8xl font-semibold text-gradient">{step.n}</div>
-                <h3 className="mt-6 text-2xl sm:text-3xl font-semibold">{step.t}</h3>
+                <h3 className="text-2xl sm:text-3xl font-semibold">{step.t}</h3>
                 <p className="mt-4 text-white/60 text-lg leading-relaxed">{step.d}</p>
               </motion.div>
             </AnimatePresence>

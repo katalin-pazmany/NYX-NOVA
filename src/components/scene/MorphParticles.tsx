@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { buildShapes, SPIN, TILT, HOT } from "@/lib/shapes";
+import { buildShapes, SPIN, TILT, HOT, SIZE, BRIGHT } from "@/lib/shapes";
 
 type Props = {
   count: number;
@@ -21,9 +21,10 @@ function makeSprite() {
   c.width = c.height = s;
   const ctx = c.getContext("2d")!;
   const g = ctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-  g.addColorStop(0, "rgba(255,255,255,1)");
-  g.addColorStop(0.25, "rgba(220,225,255,0.9)");
-  g.addColorStop(0.55, "rgba(140,150,255,0.35)");
+  g.addColorStop(0, "rgba(255,255,255,0.9)");
+  g.addColorStop(0.2, "rgba(230,232,255,0.75)");
+  g.addColorStop(0.5, "rgba(160,168,255,0.32)");
+  g.addColorStop(0.8, "rgba(120,130,255,0.1)");
   g.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, s, s);
@@ -45,9 +46,12 @@ const SWIRL = 1.4; // radians of twist about the view axis at mid-transition
 const SCATTER = 1.15; // how far particles fly out mid-transition
 const FLASH = 0.5; // how much brighter/whiter particles glow mid-transition
 
+const BASE_SIZE = 0.055;
+
 export default function MorphParticles({ count, progress }: Props) {
   const group = useRef<THREE.Group>(null); // handles tilt + breathing
   const points = useRef<THREE.Points>(null); // handles in-plane spin
+  const material = useRef<THREE.PointsMaterial>(null); // handles per-shape size
   const spin = useRef(0); // accumulated disk rotation
   const sprite = useMemo(() => makeSprite(), []);
 
@@ -99,6 +103,11 @@ export default function MorphParticles({ count, progress }: Props) {
 
     // Interpolated per-shape behaviors.
     const hot = HOT[i0] + (HOT[i1] - HOT[i0]) * t;
+    const bright = BRIGHT[i0] + (BRIGHT[i1] - BRIGHT[i0]) * t;
+    if (material.current) {
+      const sizeMult = SIZE[i0] + (SIZE[i1] - SIZE[i0]) * t;
+      material.current.size = BASE_SIZE * sizeMult;
+    }
     // Raw progress within the current segment (0..1) drives the staggered morph.
     const gp = scaled - i0;
 
@@ -151,9 +160,9 @@ export default function MorphParticles({ count, progress }: Props) {
       const r1 = baseColors[k] + (HOT_R - baseColors[k]) * ht;
       const g1 = baseColors[k + 1] + (HOT_G - baseColors[k + 1]) * ht;
       const b1 = baseColors[k + 2] + (HOT_B - baseColors[k + 2]) * ht;
-      col[k] = r1 + (1 - r1) * fl;
-      col[k + 1] = g1 + (1 - g1) * fl;
-      col[k + 2] = b1 + (1 - b1) * fl;
+      col[k] = (r1 + (1 - r1) * fl) * bright;
+      col[k + 1] = (g1 + (1 - g1) * fl) * bright;
+      col[k + 2] = (b1 + (1 - b1) * fl) * bright;
     }
     posAttr.needsUpdate = true;
     colAttr.needsUpdate = true;
@@ -180,7 +189,8 @@ export default function MorphParticles({ count, progress }: Props) {
           <bufferAttribute attach="attributes-color" args={[liveColors, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          size={0.055}
+          ref={material}
+          size={BASE_SIZE}
           map={sprite}
           vertexColors
           transparent

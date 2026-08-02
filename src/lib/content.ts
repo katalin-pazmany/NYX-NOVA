@@ -139,3 +139,30 @@ export const PROCESS = [
   { n: "03", t: "Build", d: "Ship the product — front end, backend, and the automations that keep it running." },
   { n: "04", t: "Scale", d: "Instrument, optimize, and harden it for the long run." },
 ];
+
+export const TESTIMONIALS = [
+  {
+    quote:
+      "Katalin's most defining quality is her unwavering work ethic. She consistently goes above and beyond what is required. She is a proactive thinker who anticipates problems before they arise, ensuring a smooth and efficient workflow.",
+    initials: "DS",
+    name: "Daniel Stapleton",
+    role: "Operations Team Leader · PepsiCo UK & Ireland",
+    accent: "from-blue to-blue-glow",
+  },
+  {
+    quote:
+      "Katalin volunteered to improve our employee communications, creating original PowerPoint templates that exceeded my own expectations. She developed and iterated ideas to produce stunning animated presentations that we continue to use to this day — without seeking any extra recognition.",
+    initials: "NT",
+    name: "Nick Teasdale",
+    role: "Senior Operations Manager · PepsiCo UK & Ireland",
+    accent: "from-blue-glow to-purple",
+  },
+  {
+    quote:
+      "Working with Katalin has been genuinely one of the highlights of my time at Liverpool. She brings a great balance of calm organisation and real technical energy that makes any project run smoother — the kind of person who has things sorted before others have even asked the question.",
+    initials: "BK",
+    name: "Bhanuja Kumar",
+    role: "MSc Data Science & AI · University of Liverpool",
+    accent: "from-purple to-purple-glow",
+  },
+];
