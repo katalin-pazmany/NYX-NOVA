@@ -116,26 +116,93 @@ export const galaxyOpen: ShapeFn = makeGalaxy({
   thickness: 0.14,
 });
 
-// PROCESS — torus knot: systems that interlock.
-export const torusKnot: ShapeFn = (count) => {
-  const out = new Float32Array(count * 3);
-  const rand = rng(53);
-  const p = 2;
-  const q = 3;
-  const R = 2.0;
-  for (let i = 0; i < count; i++) {
-    const u = (i / count) * TAU;
-    const r = 0.5 * (2 + Math.sin(q * u));
-    const x = r * Math.cos(p * u);
-    const y = r * Math.sin(p * u);
-    const z = r * Math.cos(q * u);
-    const j = 0.12;
-    out[i * 3] = x * R + (rand() - 0.5) * j;
-    out[i * 3 + 1] = y * R + (rand() - 0.5) * j;
-    out[i * 3 + 2] = z * R + (rand() - 0.5) * j;
+// PROCESS — soft typographic digits ("1"–"4"): each Process step forms its
+// matching numeral as the user scrolls through that step. Sampled from a
+// real rendered glyph (not a blocky 7-segment display) for a rounder, more
+// legible shape, offset to one side so the cloud sits beside the step copy
+// rather than directly behind it, with generous jitter for a hazy glow
+// instead of a crisp line.
+const DIGIT_OFFSET_X = 3.9; // shifts the numeral off to the right of center
+const DIGIT_OFFSET_Y = -0.5; // nudges it down, clear of the heading above
+const DIGIT_THICK = 0.34; // positional jitter — higher = more scattered/diffuse
+
+function sampleDigitPoints(digit: "1" | "2" | "3" | "4"): Float32Array {
+  const W = 320;
+  const H = 420;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d")!;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#fff";
+  if (digit === "1") {
+    // A plain straight bar — most fonts' "1" has a flag/serif that reads as
+    // slanted once reduced to scattered points, so draw it explicitly instead.
+    const barW = 74;
+    const top = 36;
+    const bottom = H - 36;
+    ctx.fillRect(W / 2 - barW / 2, top, barW, bottom - top);
+  } else {
+    ctx.font = "700 340px system-ui, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(digit, W / 2, H / 2 + 12);
+  }
+  const img = ctx.getImageData(0, 0, W, H).data;
+
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (let y = 0; y < H; y += 2) {
+    for (let x = 0; x < W; x += 2) {
+      if (img[(y * W + x) * 4 + 3] > 80) {
+        xs.push(x);
+        ys.push(y);
+      }
+    }
+  }
+  const out = new Float32Array(xs.length * 2);
+  for (let i = 0; i < xs.length; i++) {
+    out[i * 2] = xs[i] - W / 2;
+    out[i * 2 + 1] = -(ys[i] - H / 2); // flip: canvas y-down -> world y-up
   }
   return out;
-};
+}
+
+// Sampling requires a canvas, so these are built lazily on first use in the
+// browser rather than at module scope (which may run during SSR).
+const digitPointCache = new Map<string, Float32Array>();
+function getDigitPoints(digit: "1" | "2" | "3" | "4"): Float32Array {
+  let pts = digitPointCache.get(digit);
+  if (!pts) {
+    pts = sampleDigitPoints(digit);
+    digitPointCache.set(digit, pts);
+  }
+  return pts;
+}
+
+function digitShape(digit: "1" | "2" | "3" | "4", seed: number): ShapeFn {
+  return (count) => {
+    const out = new Float32Array(count * 3);
+    const rand = rng(seed);
+    const pts = getDigitPoints(digit);
+    const nPts = pts.length / 2;
+    const S = 1.9 / 210; // normalizes glyph height (~210px half-height) to a ~3.8-tall numeral
+    for (let i = 0; i < count; i++) {
+      const pi = Math.floor(rand() * nPts);
+      const px = pts[pi * 2];
+      const py = pts[pi * 2 + 1];
+      out[i * 3] = px * S + DIGIT_OFFSET_X + (rand() - 0.5) * DIGIT_THICK;
+      out[i * 3 + 1] = py * S + DIGIT_OFFSET_Y + (rand() - 0.5) * DIGIT_THICK;
+      out[i * 3 + 2] = (rand() - 0.5) * DIGIT_THICK * 3;
+    }
+    return out;
+  };
+}
+
+export const digitOne: ShapeFn = digitShape("1", 401);
+export const digitTwo: ShapeFn = digitShape("2", 402);
+export const digitThree: ShapeFn = digitShape("3", 403);
+export const digitFour: ShapeFn = digitShape("4", 404);
 
 // CONTACT — a signal beacon: concentric rings radiating outward like a radar
 // broadcast. Combined with the field's breathing, it reads as a pulse reaching
@@ -180,21 +247,40 @@ export const beacon: ShapeFn = (count) => {
   return out;
 };
 
-// Ordered list of shapes the field morphs through as you scroll, aligned to the
-// page sections: hero, capabilities, work, process, contact.
-export const SHAPES: ShapeFn[] = [ring, sphere, galaxy, torusKnot, galaxyOpen];
+// Ordered list of shapes the field morphs through as you scroll, aligned to
+// the page sections: hero, capabilities, work, process (subdivided into its
+// own 4-digit sequence as each step is reached), contact.
+export const SHAPES: ShapeFn[] = [
+  ring,
+  sphere,
+  galaxy,
+  digitOne,
+  digitTwo,
+  digitThree,
+  digitFour,
+  galaxyOpen,
+];
 
 // Per-shape spin speed (radians/sec about the disk axis). The two galaxies
 // rotate (contact turns the opposite way); every other shape just breathes.
-export const SPIN: number[] = [0, 0, 0.35, 0, -0.24];
+export const SPIN: number[] = [0, 0, 0.35, 0, 0, 0, 0, -0.24];
 
 // Per-shape tilt (radians about X) so the galaxies read as perspective discs.
-// The hero ring and sphere stay face-on so the ring frames the headline.
-export const TILT: number[] = [0, 0, 1.15, 0, 1.15];
+// The hero ring, sphere, and digits stay face-on.
+export const TILT: number[] = [0, 0, 1.15, 0, 0, 0, 0, 1.15];
 
 // Per-shape hot-core intensity (0..1): how strongly the dense center blooms
-// warm/white. Only the galaxies get a bright core; the ring stays blue/purple.
-export const HOT: number[] = [0, 0.35, 1, 0.3, 1];
+// warm/white. Only the galaxies get a bright core; digits stay cool/legible.
+export const HOT: number[] = [0, 0.35, 1, 0, 0, 0, 0, 1];
+
+// Per-shape point-size multiplier. Digits render larger so their glow
+// sprites overlap more and read as a soft, hazy numeral rather than a sharp
+// pinpoint cluster.
+export const SIZE: number[] = [1, 1, 1, 1.8, 1.8, 1.8, 1.8, 1];
+
+// Per-shape brightness multiplier (0..1). Digits dim down from full particle
+// brightness so the numeral reads as a muted glow rather than blown-out white.
+export const BRIGHT: number[] = [1, 1, 1, 0.55, 0.55, 0.55, 0.55, 1];
 
 // Precompute every shape's positions for a given particle count.
 export function buildShapes(count: number): Float32Array[] {

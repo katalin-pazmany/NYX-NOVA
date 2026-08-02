@@ -9,11 +9,12 @@ const LINKS = [
   { href: "/#capabilities", label: "Capabilities" },
   { href: "/#work", label: "Work" },
   { href: "/#process", label: "Process" },
+  { href: "/#testimonials", label: "Testimonials" },
   { href: "/#contact", label: "Contact" },
 ];
 
 // Sections tracked for the active-link indicator (top→bottom order).
-const SECTIONS = ["top", "about", "capabilities", "work", "process", "contact"];
+const SECTIONS = ["top", "about", "capabilities", "work", "process", "testimonials", "contact"];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -102,7 +103,7 @@ export default function Nav() {
               </svg>
             </span>
             <span className="font-display font-bold uppercase tracking-[0.22em] text-lg">
-              nyx<span className="text-purple-glow"> nova</span>
+              nyx nova
             </span>
           </Link>
 
