@@ -4,6 +4,11 @@ import { useState, type FormEvent } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
+const FALLBACK_ERROR = "Something went wrong. Please try again.";
+
+/** Thrown only for errors we've already put a user-facing message on. */
+class ApiError extends Error {}
+
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -28,14 +33,18 @@ export default function ContactForm() {
 
       if (!res.ok) {
         const body = (await res.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(body?.error ?? "Something went wrong. Please try again.");
+        throw new ApiError(body?.error ?? FALLBACK_ERROR);
       }
 
       setStatus("success");
       form.reset();
     } catch (err) {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      // Only trust the thrown message when it's the ApiError we constructed
+      // ourselves above (the API's returned error string). Anything else —
+      // a network failure, DNS error, CORS issue, etc. — gets the generic
+      // fallback so we never leak a raw browser error message to the user.
+      setError(err instanceof ApiError ? err.message : FALLBACK_ERROR);
     }
   }
 
