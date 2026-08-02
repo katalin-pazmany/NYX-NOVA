@@ -193,9 +193,9 @@ export default function Home() {
                 return (
                   <Reveal key={w.slug} delay={(i % 2) * 90}>
                     {w.comingSoon ? (
-                      <div className="opacity-50">{card}</div>
+                      <div className="h-full opacity-50">{card}</div>
                     ) : (
-                      <Link href={`/work/${w.slug}`}>{card}</Link>
+                      <Link href={`/work/${w.slug}`} className="block h-full">{card}</Link>
                     )}
                   </Reveal>
                 );

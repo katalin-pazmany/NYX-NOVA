@@ -1,14 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  { href: "#top", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#capabilities", label: "Capabilities" },
-  { href: "#work", label: "Work" },
-  { href: "#process", label: "Process" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#top", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#capabilities", label: "Capabilities" },
+  { href: "/#work", label: "Work" },
+  { href: "/#process", label: "Process" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 // Sections tracked for the active-link indicator (top→bottom order).
@@ -53,7 +54,7 @@ export default function Nav() {
           }`}
           style={{ height: 52 }}
         >
-          <a href="#top" className="flex items-center gap-2.5 group">
+          <Link href="/#top" className="flex items-center gap-2.5 group">
             <span className="relative inline-flex h-8 w-8 items-center justify-center">
               <svg
                 viewBox="0 0 100 100"
@@ -103,13 +104,13 @@ export default function Nav() {
             <span className="font-display font-bold uppercase tracking-[0.22em] text-lg">
               nyx<span className="text-purple-glow"> nova</span>
             </span>
-          </a>
+          </Link>
 
           <div className="hidden md:flex items-center gap-1 text-sm">
             {LINKS.map((l) => {
-              const isActive = active === l.href.slice(1);
+              const isActive = active === l.href.split("#")[1];
               return (
-                <a
+                <Link
                   key={l.href}
                   href={l.href}
                   aria-current={isActive ? "true" : undefined}
@@ -120,17 +121,17 @@ export default function Nav() {
                   }`}
                 >
                   {l.label}
-                </a>
+                </Link>
               );
             })}
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="pill rounded-full px-4 py-2 text-sm font-medium text-white/90 hover:text-white hover:border-purple-glow/50 transition-colors"
           >
             Let&apos;s talk
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

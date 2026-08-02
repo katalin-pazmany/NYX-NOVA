@@ -59,6 +59,7 @@ export default function ContactForm() {
           name="name"
           placeholder="Name"
           required
+          maxLength={100}
           className="pill rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:border-purple-glow/50"
         />
         <input
@@ -66,6 +67,7 @@ export default function ContactForm() {
           type="email"
           placeholder="Email"
           required
+          maxLength={200}
           className="pill rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:border-purple-glow/50"
         />
         <textarea
@@ -73,6 +75,7 @@ export default function ContactForm() {
           placeholder="What are you building?"
           rows={4}
           required
+          maxLength={5000}
           className="pill rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:border-purple-glow/50"
         />
         {status === "error" && <p className="text-sm text-red-300">{error}</p>}

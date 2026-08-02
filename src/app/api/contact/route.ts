@@ -17,10 +17,13 @@ function isValidPayload(body: unknown): body is ContactPayload {
   return (
     typeof name === "string" &&
     name.trim().length > 0 &&
+    name.length <= 100 &&
     typeof email === "string" &&
     EMAIL_RE.test(email) &&
+    email.length <= 200 &&
     typeof message === "string" &&
-    message.trim().length > 0
+    message.trim().length > 0 &&
+    message.length <= 5000
   );
 }
 
@@ -34,15 +37,27 @@ export async function POST(request: Request) {
     );
   }
 
+  const name = body.name.trim();
+  const message = body.message.trim();
+
   try {
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: TO_EMAIL,
       replyTo: body.email,
-      subject: `New message from ${body.name} via Nyx Nova`,
-      text: `From: ${body.name} <${body.email}>\n\n${body.message}`,
+      subject: `New message from ${name} via Nyx Nova`,
+      text: `From: ${name} <${body.email}>\n\n${message}`,
     });
-  } catch {
+
+    if (error) {
+      console.error("[contact] resend send failed:", error);
+      return NextResponse.json(
+        { error: "Failed to send. Please try again or email directly." },
+        { status: 500 }
+      );
+    }
+  } catch (err) {
+    console.error("[contact] resend send threw:", err);
     return NextResponse.json(
       { error: "Failed to send. Please try again or email directly." },
       { status: 500 }
