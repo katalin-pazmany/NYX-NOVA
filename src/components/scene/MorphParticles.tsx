@@ -81,9 +81,11 @@ export default function MorphParticles({ count, progress }: Props) {
     const grp = group.current;
     if (!obj || !grp) return;
 
+    // progress is already a continuous shape-index float (0..shapes.length-1),
+    // anchored to real section scroll positions — see useSceneProgress.
     const p = progress.current ?? 0;
     const segments = shapes.length - 1;
-    const scaled = Math.min(segments - 1e-4, Math.max(0, p * segments));
+    const scaled = Math.min(segments - 1e-4, Math.max(0, p));
     const i0 = Math.floor(scaled);
     const i1 = Math.min(segments, i0 + 1);
     const t = smoothstep(scaled - i0);

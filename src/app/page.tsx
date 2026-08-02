@@ -2,7 +2,8 @@ import ParticleField from "@/components/ParticleField";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
-import { CAPABILITIES, PROCESS, WORK } from "@/lib/content";
+import ProcessSequence from "@/components/ProcessSequence";
+import { CAPABILITIES, WORK } from "@/lib/content";
 import { CAPABILITY_ICONS } from "@/components/CapabilityIcons";
 import Link from "next/link";
 
@@ -210,29 +211,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------------------------- PROCESS ----------------------------- */}
-        <section id="process" className="relative px-5 py-28 sm:py-36">
-          <div className="mx-auto max-w-6xl">
-            <Reveal className="max-w-2xl">
-              <p className="text-sm font-mono text-purple-glow/80 mb-3">{"// how I work"}</p>
-              <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
-                From idea to <span className="text-gradient">running system</span>
-              </h2>
-            </Reveal>
-
-            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {PROCESS.map((s, i) => (
-                <Reveal key={s.n} delay={i * 80}>
-                  <div className="glass h-full rounded-2xl p-6">
-                    <div className="text-3xl font-semibold text-gradient">{s.n}</div>
-                    <h3 className="mt-4 text-lg font-semibold">{s.t}</h3>
-                    <p className="mt-2 text-sm text-white/55 leading-relaxed">{s.d}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProcessSequence />
 
         {/* ---------------------------- CONTACT ----------------------------- */}
         <section id="contact" className="relative px-5 py-28 sm:py-40">

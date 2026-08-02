@@ -3,7 +3,7 @@
 import { Component, useEffect, useState, type ReactNode } from "react";
 import { Canvas } from "@react-three/fiber";
 import MorphParticles from "./scene/MorphParticles";
-import { useScrollProgress } from "@/lib/useScrollProgress";
+import { useSceneProgress } from "@/lib/useSceneProgress";
 
 /** Thorough check for a genuinely usable WebGL context. Some GPU-disabled
  *  browsers hand back a context object that then fails on real use, so we also
@@ -56,7 +56,7 @@ function Fallback() {
  * back to a static CSS glow if WebGL can't be created.
  */
 export default function ParticleField() {
-  const progress = useScrollProgress();
+  const progress = useSceneProgress();
   const [count, setCount] = useState(0);
   const [webgl, setWebgl] = useState<boolean | null>(null);
 
