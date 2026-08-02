@@ -134,8 +134,8 @@ export const CAPABILITIES: {
 ];
 
 export const PROCESS = [
-  { n: "01", t: "Discover", d: "Understand the goal, the data, and the people who'll use it." },
-  { n: "02", t: "Design", d: "Shape the interface and the schema together — form and foundation." },
-  { n: "03", t: "Build", d: "Ship production front-end and the pipelines that feed it." },
-  { n: "04", t: "Scale", d: "Instrument, optimize, and harden for the long run." },
+  { n: "01", t: "Discover", d: "Map the business — the goal, the process, the people it needs to work for." },
+  { n: "02", t: "Design", d: "Shape the brand and the interface together, with the systems underneath already in mind." },
+  { n: "03", t: "Build", d: "Ship the product — front end, backend, and the automations that keep it running." },
+  { n: "04", t: "Scale", d: "Instrument, optimize, and harden it for the long run." },
 ];
