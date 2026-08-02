@@ -1,3 +1,5 @@
+import type { CapabilityIconKey } from "@/components/CapabilityIcons";
+
 export type WorkItem = {
   slug: string;
   tag: string;
@@ -73,34 +75,61 @@ export const WORK: WorkItem[] = [
   },
 ];
 
-export const CAPABILITIES = [
+export const CAPABILITIES: {
+  tag: string;
+  title: string;
+  body: string;
+  points: string[];
+  accent: string;
+  icon: CapabilityIconKey;
+}[] = [
   {
-    tag: "01 — Interfaces",
-    title: "Web Design",
-    body: "Futuristic, motion-rich interfaces built for real products — from brand and layout to production React, with an obsession for detail and performance.",
-    points: ["Design systems", "Next.js · React", "3D & motion", "Figma / Framer"],
+    tag: "01 — Foundation",
+    title: "Business & Systems Mapping",
+    body: "Before anything gets designed or built, I map how the business actually works — the structure, the processes, the gaps — so what ships solves the real problem, not a guessed one.",
+    points: ["Process mapping", "Ops audit", "Requirements", "Systems architecture"],
     accent: "from-blue to-blue-glow",
+    icon: "map",
   },
   {
-    tag: "02 — Intelligence",
-    title: "AI Engineering",
-    body: "LLM-powered products that actually ship — agents, RAG, and model integration wired cleanly into apps with the right guardrails.",
-    points: ["LLM apps", "Agents & RAG", "AI SDK", "Model integration"],
+    tag: "02 — Identity",
+    title: "Brand",
+    body: "Visual identity built to match how the business wants to be seen — logo, palette, voice, applied consistently everywhere it shows up.",
+    points: ["Visual identity", "Brand guidelines", "Positioning", "Voice & tone"],
     accent: "from-blue-glow to-purple",
+    icon: "brand",
   },
   {
-    tag: "03 — Insight",
-    title: "Data Science",
-    body: "Turning raw data into decisions — analysis, modeling, and visualization that surface the signal and make it clear.",
-    points: ["Analysis & ML", "Data viz", "Python · SQL", "Insights"],
+    tag: "03 — Interface",
+    title: "Web Design & Interfaces",
+    body: "Futuristic, motion-rich interfaces built for real products — from layout to production React, with an obsession for detail and performance.",
+    points: ["Design systems", "Next.js · React", "3D & motion", "Figma / Framer"],
     accent: "from-purple to-purple-glow",
+    icon: "interface",
   },
   {
-    tag: "04 — Flow",
-    title: "Automation & Systems",
-    body: "The plumbing behind it all — pipelines, orchestration, and infrastructure that move data reliably and run without babysitting.",
-    points: ["Pipelines", "Orchestration", "APIs & webhooks", "Databases"],
+    tag: "04 — Engineering",
+    title: "Systems & Backend",
+    body: "The infrastructure behind the interface — databases, APIs, and the pipelines that move data reliably and keep running without babysitting.",
+    points: ["APIs & databases", "Pipelines", "Cloud infra", "Integrations"],
     accent: "from-purple-glow to-blue-glow",
+    icon: "systems",
+  },
+  {
+    tag: "05 — Automation",
+    title: "Automation & Workflows",
+    body: "Manual busywork replaced with systems that run themselves — internal ops or customer-facing flows, wired up once and left alone.",
+    points: ["Workflow automation", "Integrations", "Ops tooling", "Scheduled jobs"],
+    accent: "from-blue to-purple",
+    icon: "automation",
+  },
+  {
+    tag: "06 — Intelligence",
+    title: "AI Engineering & Data Science",
+    body: "LLM-powered products that actually ship, and the data work behind good decisions — agents, RAG, model integration, analysis, and visualization.",
+    points: ["LLM apps", "Agents & RAG", "Analysis & ML", "Data viz"],
+    accent: "from-purple-glow to-blue",
+    icon: "ai",
   },
 ];
 
