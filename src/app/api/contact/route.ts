@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { resend } from "@/lib/resend-client";
 
-const TO_EMAIL = "pazmany.katalin2915@gmail.com";
-const FROM_EMAIL = "Nyx Nova <onboarding@resend.dev>";
+const TO_EMAIL = "pazmany.katalin@gmail.com";
+const FROM_EMAIL = "Nyx Nova <hello@nyxnova.dev>";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type ContactPayload = {

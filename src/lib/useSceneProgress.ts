@@ -13,7 +13,7 @@ function mapRange(v: number, inMin: number, inMax: number, outMin: number, outMa
 }
 
 /**
- * Tracks scroll position as a continuous shape-index float (0..7) into the
+ * Tracks scroll position as a continuous shape-index float (0..8) into the
  * particle field's shape sequence (see SHAPES in shapes.ts), anchored to
  * real section positions rather than a flat fraction of total page height —
  * so shape transitions land where the matching sections actually are,
@@ -54,12 +54,20 @@ export function useSceneProgress() {
         // contact range, so the last digit doesn't get stuck held through
         // the entire Testimonials section.
         index = getDigitShapeIndex(y, process, testimonials);
+      } else if (y <= contact) {
+        // Morph the held final digit into the testimonial ring over just the
+        // first slice of the Testimonials section, then hold the ring for
+        // the rest of it — spreading the morph across the whole section (as
+        // before) meant the ring only fully formed right as Contact began,
+        // so "4" was still what showed for most of Testimonials.
+        const morphFrac = 0.08;
+        index = mapRange(y, testimonials, testimonials + (contact - testimonials) * morphFrac, 6, 7);
       } else {
-        // Morph the held final digit into the open galaxy across the
-        // Testimonials section, landing on it by the time Contact starts.
-        index = mapRange(y, testimonials, contact, 6, 7);
+        // Morph the ring into the open galaxy over the first viewport of
+        // the Contact section, rather than snapping instantly at the edge.
+        index = mapRange(y, contact, contact + window.innerHeight, 7, 8);
       }
-      target.current = Math.min(7, Math.max(0, index));
+      target.current = Math.min(8, Math.max(0, index));
     };
 
     const onScroll = () => updateTarget();

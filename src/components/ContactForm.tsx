@@ -88,10 +88,10 @@ export default function ContactForm() {
         </button>
       </form>
       <a
-        href="mailto:pazmany.katalin2915@gmail.com"
+        href="mailto:pazmany.katalin@gmail.com"
         className="mt-4 inline-block text-sm text-white/50 hover:text-white/80 transition-colors"
       >
-        or email me directly at pazmany.katalin2915@gmail.com
+        or email me directly at pazmany.katalin@gmail.com
       </a>
     </div>
   );

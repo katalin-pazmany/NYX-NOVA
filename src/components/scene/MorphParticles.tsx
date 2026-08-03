@@ -108,6 +108,14 @@ export default function MorphParticles({ count, progress }: Props) {
       const sizeMult = SIZE[i0] + (SIZE[i1] - SIZE[i0]) * t;
       material.current.size = BASE_SIZE * sizeMult;
     }
+    // Any transition touching a digit shape (indices 3-6, "1"-"4") — into
+    // the sequence, between digits, or out of it into the testimonial ring —
+    // stays mostly in place instead of swirling around the scene origin.
+    // The numerals sit well off-center, so the normal full-strength swirl
+    // reads as the numeral flipping/spinning rather than a clean morph.
+    const touchesDigit = (i0 >= 3 && i0 <= 6) || (i1 >= 3 && i1 <= 6);
+    const swirlAmt = touchesDigit ? SWIRL * 0.1 : SWIRL;
+
     // Raw progress within the current segment (0..1) drives the staggered morph.
     const gp = scaled - i0;
 
@@ -132,7 +140,7 @@ export default function MorphParticles({ count, progress }: Props) {
 
       // Swirl the cloud about the view axis, peaking mid-transition.
       if (burst > 0.0001) {
-        const ang = burst * SWIRL;
+        const ang = burst * swirlAmt;
         const ca = Math.cos(ang);
         const sa = Math.sin(ang);
         const nx = bx * ca - by * sa;

@@ -291,7 +291,7 @@ export default function Home() {
               >
                 LinkedIn
               </a>
-              <a href="mailto:pazmany.katalin2915@gmail.com" className="hover:text-white/80 transition-colors">Email</a>
+              <a href="mailto:pazmany.katalin@gmail.com" className="hover:text-white/80 transition-colors">Email</a>
             </div>
           </div>
         </footer>

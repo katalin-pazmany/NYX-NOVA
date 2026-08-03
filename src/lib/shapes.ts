@@ -215,6 +215,27 @@ export const digitTwo: ShapeFn = digitShape("2", 402);
 export const digitThree: ShapeFn = digitShape("3", 403);
 export const digitFour: ShapeFn = digitShape("4", 404);
 
+// TESTIMONIALS — a torus: genuinely three-dimensional (real tube depth, not
+// a flat glyph with a little jitter like the digits), tilted into
+// perspective so that depth actually reads on screen. A closed, unbroken
+// ring — voices connecting into one continuous loop.
+const RING_OFFSET_Y = 1.9; // lifts the ring clear of the Contact card below it
+export const testimonialRing: ShapeFn = (count) => {
+  const out = new Float32Array(count * 3);
+  const rand = rng(521);
+  const R = 2.1; // ring radius
+  const r = 0.7; // tube radius
+  for (let i = 0; i < count; i++) {
+    const u = rand() * TAU; // position around the main ring
+    const v = rand() * TAU; // position around the tube cross-section
+    const rr = R + r * Math.cos(v);
+    out[i * 3] = Math.cos(u) * rr;
+    out[i * 3 + 1] = Math.sin(u) * rr + RING_OFFSET_Y;
+    out[i * 3 + 2] = r * Math.sin(v);
+  }
+  return out;
+};
+
 // CONTACT — a signal beacon: concentric rings radiating outward like a radar
 // broadcast. Combined with the field's breathing, it reads as a pulse reaching
 // out. A small dense core sits at the center.
@@ -260,7 +281,7 @@ export const beacon: ShapeFn = (count) => {
 
 // Ordered list of shapes the field morphs through as you scroll, aligned to
 // the page sections: hero, capabilities, work, process (subdivided into its
-// own 4-digit sequence as each step is reached), contact.
+// own 4-digit sequence as each step is reached), testimonials, contact.
 export const SHAPES: ShapeFn[] = [
   ring,
   sphere,
@@ -269,29 +290,32 @@ export const SHAPES: ShapeFn[] = [
   digitTwo,
   digitThree,
   digitFour,
+  testimonialRing,
   galaxyOpen,
 ];
 
-// Per-shape spin speed (radians/sec about the disk axis). The two galaxies
-// rotate (contact turns the opposite way); every other shape just breathes.
-export const SPIN: number[] = [0, 0, 0.35, 0, 0, 0, 0, -0.24];
+// Per-shape spin speed (radians/sec about the disk axis). The galaxies and
+// the testimonial ring rotate (contact turns the opposite way); every other
+// shape just breathes.
+export const SPIN: number[] = [0, 0, 0.35, 0, 0, 0, 0, 0.18, -0.24];
 
-// Per-shape tilt (radians about X) so the galaxies read as perspective discs.
-// The hero ring, sphere, and digits stay face-on.
-export const TILT: number[] = [0, 0, 1.15, 0, 0, 0, 0, 1.15];
+// Per-shape tilt (radians about X) so the galaxies and testimonial ring read
+// as perspective discs. The hero ring, sphere, and digits stay face-on.
+export const TILT: number[] = [0, 0, 1.15, 0, 0, 0, 0, 1.0, 1.15];
 
 // Per-shape hot-core intensity (0..1): how strongly the dense center blooms
-// warm/white. Only the galaxies get a bright core; digits stay cool/legible.
-export const HOT: number[] = [0, 0.35, 1, 0, 0, 0, 0, 1];
+// warm/white. Only the galaxies get a bright core; digits and the
+// testimonial ring (which has no center to speak of) stay cool/legible.
+export const HOT: number[] = [0, 0.35, 1, 0, 0, 0, 0, 0, 1];
 
 // Per-shape point-size multiplier. Digits render larger so their glow
 // sprites overlap more and read as a soft, hazy numeral rather than a sharp
 // pinpoint cluster.
-export const SIZE: number[] = [1, 1, 1, 1.8, 1.8, 1.8, 1.3, 1];
+export const SIZE: number[] = [1, 1, 1, 1.8, 1.8, 1.8, 1.3, 1.4, 1];
 
 // Per-shape brightness multiplier (0..1). Digits dim down from full particle
 // brightness so the numeral reads as a muted glow rather than blown-out white.
-export const BRIGHT: number[] = [1, 1, 1, 0.55, 0.55, 0.55, 0.55, 1];
+export const BRIGHT: number[] = [1, 1, 1, 0.55, 0.55, 0.55, 0.55, 1, 1];
 
 // Precompute every shape's positions for a given particle count.
 export function buildShapes(count: number): Float32Array[] {
