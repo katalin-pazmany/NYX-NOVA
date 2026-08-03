@@ -125,7 +125,7 @@ export default function Home() {
                 const Icon = CAPABILITY_ICONS[c.icon];
                 return (
                 <Reveal key={c.title} delay={i * 90}>
-                  <div className="glass group h-full rounded-2xl p-6 sm:p-7 hover:border-white/20 transition-colors">
+                  <div className="glass group h-full rounded-2xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-white/25 hover:shadow-[0_24px_60px_-16px_rgba(123,59,255,0.5)]">
                     <div
                       className={`mb-6 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${c.accent} shadow-[0_6px_24px_-6px_rgba(90,60,220,0.7)]`}
                     >
@@ -170,7 +170,7 @@ export default function Home() {
             <div className="mt-14 grid gap-5 sm:grid-cols-2">
               {WORK.map((w, i) => {
                 const card = (
-                  <article className="glass group relative h-full overflow-hidden rounded-2xl p-6 sm:p-8 hover:border-white/20 transition-colors">
+                  <article className="glass group relative h-full overflow-hidden rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-white/25 hover:shadow-[0_24px_60px_-16px_rgba(123,59,255,0.5)]">
                     <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br from-blue/30 to-purple/30 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                     <div className="relative">
                       <div className="flex items-center justify-between">
@@ -226,7 +226,7 @@ export default function Home() {
             <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-fr">
               {TESTIMONIALS.map((t, i) => (
                 <Reveal key={t.name} delay={i * 90} className="h-full">
-                  <figure className="glass flex h-full min-h-[300px] flex-col rounded-2xl p-7 sm:p-8">
+                  <figure className="glass flex h-full min-h-[300px] flex-col rounded-2xl p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-white/25 hover:shadow-[0_24px_60px_-16px_rgba(123,59,255,0.5)]">
                     <blockquote className="flex-1 text-sm text-white/70 leading-relaxed">
                       &ldquo;{t.quote}&rdquo;
                     </blockquote>
@@ -291,7 +291,7 @@ export default function Home() {
               >
                 LinkedIn
               </a>
-              <a href="mailto:pkati2915@gmail.com" className="hover:text-white/80 transition-colors">Email</a>
+              <a href="mailto:pazmany.katalin2915@gmail.com" className="hover:text-white/80 transition-colors">Email</a>
             </div>
           </div>
         </footer>

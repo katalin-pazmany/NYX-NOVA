@@ -122,7 +122,7 @@ export const galaxyOpen: ShapeFn = makeGalaxy({
 // legible shape, offset to one side so the cloud sits beside the step copy
 // rather than directly behind it, with generous jitter for a hazy glow
 // instead of a crisp line.
-const DIGIT_OFFSET_X = 3.9; // shifts the numeral off to the right of center
+const DIGIT_OFFSET_X = 3.5; // shifts the numeral off to the right of center
 const DIGIT_OFFSET_Y = -0.5; // nudges it down, clear of the heading above
 const DIGIT_THICK = 0.34; // positional jitter — higher = more scattered/diffuse
 
@@ -180,20 +180,31 @@ function getDigitPoints(digit: "1" | "2" | "3" | "4"): Float32Array {
   return pts;
 }
 
+// "4" is a thinner, more open glyph (a diagonal + a crossbar, no closed loop)
+// than "1"/"2"/"3", so the same jitter that reads as a soft glow on the
+// others fills it in into a shapeless blob — tighten it specifically.
+const DIGIT_THICK_MULT: Record<"1" | "2" | "3" | "4", number> = {
+  "1": 1,
+  "2": 1,
+  "3": 1,
+  "4": 0.45,
+};
+
 function digitShape(digit: "1" | "2" | "3" | "4", seed: number): ShapeFn {
   return (count) => {
     const out = new Float32Array(count * 3);
     const rand = rng(seed);
     const pts = getDigitPoints(digit);
     const nPts = pts.length / 2;
-    const S = 1.9 / 210; // normalizes glyph height (~210px half-height) to a ~3.8-tall numeral
+    const S = 2.2 / 210; // normalizes glyph height (~210px half-height) to a ~4.4-tall numeral
+    const thick = DIGIT_THICK * DIGIT_THICK_MULT[digit];
     for (let i = 0; i < count; i++) {
       const pi = Math.floor(rand() * nPts);
       const px = pts[pi * 2];
       const py = pts[pi * 2 + 1];
-      out[i * 3] = px * S + DIGIT_OFFSET_X + (rand() - 0.5) * DIGIT_THICK;
-      out[i * 3 + 1] = py * S + DIGIT_OFFSET_Y + (rand() - 0.5) * DIGIT_THICK;
-      out[i * 3 + 2] = (rand() - 0.5) * DIGIT_THICK * 3;
+      out[i * 3] = px * S + DIGIT_OFFSET_X + (rand() - 0.5) * thick;
+      out[i * 3 + 1] = py * S + DIGIT_OFFSET_Y + (rand() - 0.5) * thick;
+      out[i * 3 + 2] = (rand() - 0.5) * thick * 3;
     }
     return out;
   };
@@ -276,7 +287,7 @@ export const HOT: number[] = [0, 0.35, 1, 0, 0, 0, 0, 1];
 // Per-shape point-size multiplier. Digits render larger so their glow
 // sprites overlap more and read as a soft, hazy numeral rather than a sharp
 // pinpoint cluster.
-export const SIZE: number[] = [1, 1, 1, 1.8, 1.8, 1.8, 1.8, 1];
+export const SIZE: number[] = [1, 1, 1, 1.8, 1.8, 1.8, 1.3, 1];
 
 // Per-shape brightness multiplier (0..1). Digits dim down from full particle
 // brightness so the numeral reads as a muted glow rather than blown-out white.

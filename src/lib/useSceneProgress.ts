@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { getElementTop } from "@/lib/scrollAnchors";
 import { getDigitShapeIndex } from "@/lib/processScroll";
 
-const ANCHOR_IDS = ["top", "capabilities", "work", "process", "contact"];
+const ANCHOR_IDS = ["top", "capabilities", "work", "process", "testimonials", "contact"];
 
 function mapRange(v: number, inMin: number, inMax: number, outMin: number, outMax: number) {
   if (inMax <= inMin) return outMin;
@@ -20,17 +20,25 @@ function mapRange(v: number, inMin: number, inMax: number, outMin: number, outMa
  * whatever their height. Returned in a ref (no re-renders) so the WebGL
  * render loop can read it every frame cheaply.
  */
+// Time constant (seconds) for easing the smoothed progress toward the raw
+// scroll target — higher = lazier/smoother, lower = snappier/more literal.
+// Decouples the particle morph from individual wheel-notch scroll events
+// (which land in large discrete jumps on non-trackpad mice) so it always
+// animates fluidly regardless of input device.
+const SMOOTHING_TAU = 0.15;
+
 export function useSceneProgress() {
   const progress = useRef(0);
-  const anchors = useRef<number[]>([0, 0, 0, 0, 0]);
+  const target = useRef(0);
+  const anchors = useRef<number[]>([0, 0, 0, 0, 0, 0]);
 
   useEffect(() => {
     const measure = () => {
       anchors.current = ANCHOR_IDS.map(getElementTop);
     };
 
-    const update = () => {
-      const [top, capabilities, work, process, contact] = anchors.current;
+    const updateTarget = () => {
+      const [top, capabilities, work, process, testimonials, contact] = anchors.current;
       const y = window.scrollY;
 
       let index: number;
@@ -40,29 +48,46 @@ export function useSceneProgress() {
         index = mapRange(y, capabilities, work, 1, 2);
       } else if (y <= process) {
         index = mapRange(y, work, process, 2, 3);
-      } else if (y <= contact) {
-        index = getDigitShapeIndex(y, process, contact);
+      } else if (y <= testimonials) {
+        // Digit sequence spans exactly the Process section's own scroll
+        // track (process -> testimonials), not the much longer process ->
+        // contact range, so the last digit doesn't get stuck held through
+        // the entire Testimonials section.
+        index = getDigitShapeIndex(y, process, testimonials);
       } else {
-        // Ease to the final shape over one more viewport of scroll past the
-        // contact anchor, rather than snapping instantly at the boundary.
-        index = mapRange(y, contact, contact + window.innerHeight, 6, 7);
+        // Morph the held final digit into the open galaxy across the
+        // Testimonials section, landing on it by the time Contact starts.
+        index = mapRange(y, testimonials, contact, 6, 7);
       }
-      progress.current = Math.min(7, Math.max(0, index));
+      target.current = Math.min(7, Math.max(0, index));
     };
 
-    const onScroll = () => update();
+    const onScroll = () => updateTarget();
     const onResize = () => {
       measure();
-      update();
+      updateTarget();
     };
 
     measure();
-    update();
+    updateTarget();
+    progress.current = target.current;
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
+
+    let raf = requestAnimationFrame(tick);
+    let last = performance.now();
+    function tick(now: number) {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      const k = 1 - Math.exp(-dt / SMOOTHING_TAU);
+      progress.current += (target.current - progress.current) * k;
+      raf = requestAnimationFrame(tick);
+    }
+
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(raf);
     };
   }, []);
 
