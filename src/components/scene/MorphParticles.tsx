@@ -108,12 +108,12 @@ export default function MorphParticles({ count, progress }: Props) {
       const sizeMult = SIZE[i0] + (SIZE[i1] - SIZE[i0]) * t;
       material.current.size = BASE_SIZE * sizeMult;
     }
-    // Any transition touching a digit shape (indices 3-6, "1"-"4") — into
+    // Any transition touching a digit shape (indices 3-8, "1"-"6") — into
     // the sequence, between digits, or out of it into the testimonial ring —
     // stays mostly in place instead of swirling around the scene origin.
     // The numerals sit well off-center, so the normal full-strength swirl
     // reads as the numeral flipping/spinning rather than a clean morph.
-    const touchesDigit = (i0 >= 3 && i0 <= 6) || (i1 >= 3 && i1 <= 6);
+    const touchesDigit = (i0 >= 3 && i0 <= 8) || (i1 >= 3 && i1 <= 8);
     const swirlAmt = touchesDigit ? SWIRL * 0.1 : SWIRL;
 
     // Raw progress within the current segment (0..1) drives the staggered morph.

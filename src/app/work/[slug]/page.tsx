@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import ParticleField from "@/components/ParticleField";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
+import CaseStudyVisual from "@/components/CaseStudyVisual";
 import { WORK } from "@/lib/content";
 
 type Params = { slug: string };
@@ -55,24 +56,58 @@ export default async function WorkCaseStudy({ params }: { params: Promise<Params
               ))}
             </div>
 
-            <section className="mt-12">
-              <h2 className="text-sm font-mono text-purple-glow/80 mb-3">{"// the brief"}</h2>
-              <p className="text-white/70 text-lg leading-relaxed">{work.brief}</p>
-            </section>
+            <CaseStudyVisual name={work.name} videoUrl={work.videoUrl} />
 
-            <section className="mt-10">
-              <h2 className="text-sm font-mono text-purple-glow/80 mb-3">{"// what I built"}</h2>
-              <p className="text-white/70 text-lg leading-relaxed">{work.approach}</p>
-            </section>
+            {work.problem && (
+              <section className="mt-10">
+                <h2 className="text-sm font-mono text-purple-glow/80 mb-3">{"// the problem"}</h2>
+                <p className="text-white/70 text-lg leading-relaxed">{work.problem}</p>
+              </section>
+            )}
 
-            <section className="mt-10 glass rounded-2xl p-8 text-center text-sm text-white/40">
-              Screenshots coming soon.
-            </section>
+            {work.approach && (
+              <section className="mt-10">
+                <h2 className="text-sm font-mono text-purple-glow/80 mb-3">{"// the approach"}</h2>
+                <p className="text-white/70 text-lg leading-relaxed">{work.approach}</p>
+              </section>
+            )}
 
-            <section className="mt-10">
-              <h2 className="text-sm font-mono text-purple-glow/80 mb-3">{"// outcome"}</h2>
-              <p className="text-white/70 text-lg leading-relaxed">{work.outcome}</p>
-            </section>
+            {work.solution && (
+              <section className="mt-10">
+                <h2 className="text-sm font-mono text-purple-glow/80 mb-3">{"// the solution"}</h2>
+                <p className="text-white/70 text-lg leading-relaxed">{work.solution}</p>
+              </section>
+            )}
+
+            {work.system && (
+              <section className="mt-10">
+                <h2 className="text-sm font-mono text-purple-glow/80 mb-3">{"// the system"}</h2>
+                <p className="text-white/70 text-lg leading-relaxed">{work.system}</p>
+              </section>
+            )}
+
+            {work.tech && work.tech.length > 0 && (
+              <section className="mt-10">
+                <h2 className="text-sm font-mono text-purple-glow/80 mb-3">{"// technology"}</h2>
+                <div className="flex flex-wrap gap-2">
+                  {work.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="glass rounded-full px-3.5 py-1.5 text-xs text-white/70"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {work.outcome && (
+              <section className="mt-10">
+                <h2 className="text-sm font-mono text-purple-glow/80 mb-3">{"// outcome"}</h2>
+                <p className="text-white/70 text-lg leading-relaxed">{work.outcome}</p>
+              </section>
+            )}
 
             <div className="mt-12 flex flex-wrap gap-3">
               {work.href && (

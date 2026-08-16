@@ -116,7 +116,7 @@ export const galaxyOpen: ShapeFn = makeGalaxy({
   thickness: 0.14,
 });
 
-// PROCESS — soft typographic digits ("1"–"4"): each Process step forms its
+// PROCESS — soft typographic digits ("1"–"6"): each Process step forms its
 // matching numeral as the user scrolls through that step. Sampled from a
 // real rendered glyph (not a blocky 7-segment display) for a rounder, more
 // legible shape, offset to one side so the cloud sits beside the step copy
@@ -126,7 +126,9 @@ const DIGIT_OFFSET_X = 3.5; // shifts the numeral off to the right of center
 const DIGIT_OFFSET_Y = -0.5; // nudges it down, clear of the heading above
 const DIGIT_THICK = 0.34; // positional jitter — higher = more scattered/diffuse
 
-function sampleDigitPoints(digit: "1" | "2" | "3" | "4"): Float32Array {
+type Digit = "1" | "2" | "3" | "4" | "5" | "6";
+
+function sampleDigitPoints(digit: Digit): Float32Array {
   const W = 320;
   const H = 420;
   const canvas = document.createElement("canvas");
@@ -171,7 +173,7 @@ function sampleDigitPoints(digit: "1" | "2" | "3" | "4"): Float32Array {
 // Sampling requires a canvas, so these are built lazily on first use in the
 // browser rather than at module scope (which may run during SSR).
 const digitPointCache = new Map<string, Float32Array>();
-function getDigitPoints(digit: "1" | "2" | "3" | "4"): Float32Array {
+function getDigitPoints(digit: Digit): Float32Array {
   let pts = digitPointCache.get(digit);
   if (!pts) {
     pts = sampleDigitPoints(digit);
@@ -181,16 +183,19 @@ function getDigitPoints(digit: "1" | "2" | "3" | "4"): Float32Array {
 }
 
 // "4" is a thinner, more open glyph (a diagonal + a crossbar, no closed loop)
-// than "1"/"2"/"3", so the same jitter that reads as a soft glow on the
-// others fills it in into a shapeless blob — tighten it specifically.
-const DIGIT_THICK_MULT: Record<"1" | "2" | "3" | "4", number> = {
+// than the others, so the same jitter that reads as a soft glow elsewhere
+// fills it in into a shapeless blob — tighten it specifically. "6" has a
+// closed loop plus a tall ascending stroke, so it gets a touch more room too.
+const DIGIT_THICK_MULT: Record<Digit, number> = {
   "1": 1,
   "2": 1,
   "3": 1,
   "4": 0.45,
+  "5": 1,
+  "6": 0.85,
 };
 
-function digitShape(digit: "1" | "2" | "3" | "4", seed: number): ShapeFn {
+function digitShape(digit: Digit, seed: number): ShapeFn {
   return (count) => {
     const out = new Float32Array(count * 3);
     const rand = rng(seed);
@@ -214,6 +219,8 @@ export const digitOne: ShapeFn = digitShape("1", 401);
 export const digitTwo: ShapeFn = digitShape("2", 402);
 export const digitThree: ShapeFn = digitShape("3", 403);
 export const digitFour: ShapeFn = digitShape("4", 404);
+export const digitFive: ShapeFn = digitShape("5", 405);
+export const digitSix: ShapeFn = digitShape("6", 406);
 
 // TESTIMONIALS — a torus: genuinely three-dimensional (real tube depth, not
 // a flat glyph with a little jitter like the digits), tilted into
@@ -280,8 +287,8 @@ export const beacon: ShapeFn = (count) => {
 };
 
 // Ordered list of shapes the field morphs through as you scroll, aligned to
-// the page sections: hero, capabilities, work, process (subdivided into its
-// own 4-digit sequence as each step is reached), testimonials, contact.
+// the page sections: hero, worlds, work, process (subdivided into its own
+// 6-digit sequence as each step is reached), testimonials, contact.
 export const SHAPES: ShapeFn[] = [
   ring,
   sphere,
@@ -290,6 +297,8 @@ export const SHAPES: ShapeFn[] = [
   digitTwo,
   digitThree,
   digitFour,
+  digitFive,
+  digitSix,
   testimonialRing,
   galaxyOpen,
 ];
@@ -297,25 +306,25 @@ export const SHAPES: ShapeFn[] = [
 // Per-shape spin speed (radians/sec about the disk axis). The galaxies and
 // the testimonial ring rotate (contact turns the opposite way); every other
 // shape just breathes.
-export const SPIN: number[] = [0, 0, 0.35, 0, 0, 0, 0, 0.18, -0.24];
+export const SPIN: number[] = [0, 0, 0.35, 0, 0, 0, 0, 0, 0, 0.18, -0.24];
 
 // Per-shape tilt (radians about X) so the galaxies and testimonial ring read
 // as perspective discs. The hero ring, sphere, and digits stay face-on.
-export const TILT: number[] = [0, 0, 1.15, 0, 0, 0, 0, 1.0, 1.15];
+export const TILT: number[] = [0, 0, 1.15, 0, 0, 0, 0, 0, 0, 1.0, 1.15];
 
 // Per-shape hot-core intensity (0..1): how strongly the dense center blooms
 // warm/white. Only the galaxies get a bright core; digits and the
 // testimonial ring (which has no center to speak of) stay cool/legible.
-export const HOT: number[] = [0, 0.35, 1, 0, 0, 0, 0, 0, 1];
+export const HOT: number[] = [0, 0.35, 1, 0, 0, 0, 0, 0, 0, 0, 1];
 
 // Per-shape point-size multiplier. Digits render larger so their glow
 // sprites overlap more and read as a soft, hazy numeral rather than a sharp
 // pinpoint cluster.
-export const SIZE: number[] = [1, 1, 1, 1.8, 1.8, 1.8, 1.3, 1.4, 1];
+export const SIZE: number[] = [1, 1, 1, 1.8, 1.8, 1.8, 1.3, 1.8, 1.5, 1.4, 1];
 
 // Per-shape brightness multiplier (0..1). Digits dim down from full particle
 // brightness so the numeral reads as a muted glow rather than blown-out white.
-export const BRIGHT: number[] = [1, 1, 1, 0.55, 0.55, 0.55, 0.55, 1, 1];
+export const BRIGHT: number[] = [1, 1, 1, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 1, 1];
 
 // Precompute every shape's positions for a given particle count.
 export function buildShapes(count: number): Float32Array[] {

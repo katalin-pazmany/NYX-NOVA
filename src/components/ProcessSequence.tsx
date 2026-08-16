@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "@/components/Reveal";
-import { PROCESS } from "@/lib/content";
+import { PROCESS, PROCESS_NOTE } from "@/lib/content";
 import { useProcessStep } from "@/lib/useProcessStep";
 
 export default function ProcessSequence() {
@@ -15,7 +15,15 @@ export default function ProcessSequence() {
           the pinned panel below and the particle digit forming beside it
           (see useSceneProgress / processScroll.ts). */}
       <div className="relative" style={{ height: `${PROCESS.length * 100}vh` }}>
-        <div className="sticky top-0 flex min-h-screen flex-col items-center justify-center px-5 py-28">
+        {/* [transform:translateZ(0)] forces this sticky panel onto its own
+            composited layer. Without it, Chromium has been observed to lay
+            the panel out and hit-test it correctly while never actually
+            rasterizing it — a real (if obscure) sticky+compositing paint
+            bug, not just an animation timing issue. Tailwind's built-in
+            `transform-gpu` utility doesn't emit a `transform` at all unless
+            paired with a translate/rotate/scale utility, so it's a no-op
+            here — hence the explicit arbitrary property instead. */}
+        <div className="sticky top-0 flex min-h-screen flex-col items-center justify-center px-5 py-28 will-change-transform [transform:translateZ(0)]">
           <Reveal className="max-w-2xl text-center">
             <p className="text-sm font-mono text-purple-glow/80 mb-3">{"// how I work"}</p>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
@@ -48,6 +56,10 @@ export default function ProcessSequence() {
               />
             ))}
           </div>
+
+          <p className="mt-8 text-xs font-mono uppercase tracking-[0.2em] text-white/35">
+            {PROCESS_NOTE}
+          </p>
         </div>
       </div>
     </section>

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 const LINKS = [
   { href: "/#top", label: "Home" },
   { href: "/#about", label: "About" },
-  { href: "/#capabilities", label: "Capabilities" },
+  { href: "/#worlds", label: "Capabilities" },
   { href: "/#work", label: "Work" },
   { href: "/#process", label: "Process" },
   { href: "/#testimonials", label: "Testimonials" },
@@ -14,7 +14,7 @@ const LINKS = [
 ];
 
 // Sections tracked for the active-link indicator (top→bottom order).
-const SECTIONS = ["top", "about", "capabilities", "work", "process", "testimonials", "contact"];
+const SECTIONS = ["top", "about", "worlds", "work", "process", "testimonials", "contact"];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);

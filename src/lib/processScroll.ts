@@ -1,4 +1,4 @@
-export const PROCESS_STEPS = 4;
+export const PROCESS_STEPS = 6;
 
 // Fraction of each step's scroll span spent holding the fully-formed digit
 // before morphing into the next one, so each digit is actually legible
