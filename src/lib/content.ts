@@ -176,6 +176,14 @@ export const TESTIMONIALS = [
     role: "MSc Data Science & AI · University of Liverpool",
     accent: "from-purple to-purple-glow",
   },
+  {
+    quote:
+      "I met Katalin through our shared passion for dogs. When she found out that I wanted to pursue this professionally, she kindly offered to create my website. I was genuinely excited because web design is something I know absolutely nothing about.\n\nI had a general idea of how I wanted the website to work, along with a few preferences for the colors and overall feel, but from that point on I trusted Katalin completely. The final result exceeded all of my expectations. She not only brought my ideas to life but also came up with so many creative suggestions that I would never have thought of myself.\n\nWhat makes her work even more valuable is that she didn't just build a beautiful website, she created a system that genuinely supports my business. She automated so many processes, from appointment scheduling and calendar integration to connecting everything with my Gmail and making everyday tasks much smoother. These are the kinds of things I would never have thought about on my own, yet they save me time every single day.\n\nWhat I appreciate most is that our collaboration didn't end once the website was finished. We still regularly come up with new ideas to improve it, make it even more practical, and take it to the next level. Every time, Katalin approaches those ideas with creativity, professionalism, and a genuine willingness to help.\n\nShe has become a part of my business, and I honestly wouldn't have it any other way. It gives me complete peace of mind knowing that my website couldn't be in better hands.",
+    initials: "BB",
+    name: "B. Bernadett",
+    role: "CEO · Blaya",
+    accent: "from-purple to-blue-glow",
+  },
 ];
 
 // "Tailored, not templated" philosophy section copy.
