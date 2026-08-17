@@ -138,12 +138,27 @@ function sampleDigitPoints(digit: Digit): Float32Array {
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = "#fff";
   if (digit === "1") {
-    // A plain straight bar — most fonts' "1" has a flag/serif that reads as
-    // slanted once reduced to scattered points, so draw it explicitly instead.
+    // A straight vertical bar reads as a capital "I", not a numeral — most
+    // fonts' "1" has a flag/serif that reads as slanted once reduced to
+    // scattered points, so the stem stays a plain bar, but a small angled
+    // flag at the top-left and a wide foot at the bottom (asymmetric, unlike
+    // an "I"'s two matching serifs) are drawn explicitly to keep it reading
+    // as "1".
     const barW = 74;
     const top = 36;
     const bottom = H - 36;
-    ctx.fillRect(W / 2 - barW / 2, top, barW, bottom - top);
+    const left = W / 2 - barW / 2;
+    ctx.fillRect(left, top, barW, bottom - top);
+    // Flag: rises from partway down the stem up to its top-left corner.
+    ctx.beginPath();
+    ctx.moveTo(left, top + 60);
+    ctx.lineTo(left, top);
+    ctx.lineTo(left - 44, top + 46);
+    ctx.closePath();
+    ctx.fill();
+    // Foot: a base wider than the stem, planted only at the bottom.
+    const footW = barW * 2.1;
+    ctx.fillRect(W / 2 - footW / 2, bottom - 26, footW, 26);
   } else {
     ctx.font = "700 340px system-ui, Arial, sans-serif";
     ctx.textAlign = "center";
