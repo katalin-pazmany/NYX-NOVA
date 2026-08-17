@@ -258,7 +258,11 @@ export default function Home() {
 
             <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-fr">
               {TESTIMONIALS.map((t, i) => (
-                <Reveal key={t.name} delay={i * 90} className="h-full">
+                <Reveal
+                  key={t.name}
+                  delay={i * 90}
+                  className={`h-full ${i === TESTIMONIALS.length - 1 ? "sm:col-span-2 lg:col-span-3" : ""}`}
+                >
                   <figure className="glass flex h-full min-h-[300px] flex-col rounded-2xl p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-white/25 hover:shadow-[0_24px_60px_-16px_rgba(123,59,255,0.5)]">
                     <blockquote className="flex-1 text-sm text-white/70 leading-relaxed">
                       &ldquo;{t.quote}&rdquo;
