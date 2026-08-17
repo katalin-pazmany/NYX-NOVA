@@ -47,6 +47,7 @@ const SCATTER = 1.15; // how far particles fly out mid-transition
 const FLASH = 0.5; // how much brighter/whiter particles glow mid-transition
 
 const BASE_SIZE = 0.055;
+const TAU = Math.PI * 2;
 
 export default function MorphParticles({ count, progress }: Props) {
   const group = useRef<THREE.Group>(null); // handles tilt + breathing
@@ -177,7 +178,22 @@ export default function MorphParticles({ count, progress }: Props) {
 
     // Spin the disk in its own plane (galaxies only; others have SPIN 0).
     const spinSpeed = SPIN[i0] + (SPIN[i1] - SPIN[i0]) * t;
-    spin.current += delta * spinSpeed;
+    if (spinSpeed !== 0) {
+      spin.current += delta * spinSpeed;
+    } else {
+      // Non-spinning shapes (the digits, ring, sphere) must render upright.
+      // spin.current is a forever-accumulating angle, so whatever value it
+      // was left at when the last spin (e.g. the galaxy) stopped is
+      // essentially random — it depends on how long the galaxy was on
+      // screen. Left alone, that leftover angle gets applied as a rotation
+      // around the origin to every shape after it, including the
+      // off-center process digits, swinging the whole numeral around a
+      // circle (right -> top -> upside-down -> ...) depending on dwell
+      // time. Ease it back to the nearest upright multiple of a full turn
+      // instead of leaving it frozen wherever it happened to stop.
+      const rest = Math.round(spin.current / TAU) * TAU;
+      spin.current += (rest - spin.current) * Math.min(1, delta / 0.4);
+    }
     obj.rotation.z = spin.current;
 
     // Tilt the disk into perspective (galaxies), face-on for the ring/sphere.
